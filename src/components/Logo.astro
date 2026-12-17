@@ -1,0 +1,90 @@
+---
+/**
+ * Logo Ale Holding — monogramă „AH” sub o arcadă regală, cu coroană.
+ * A și H împart aceeași bară orizontală (ligatură).
+ * `id` trebuie să fie unic pe pagină (gradientul SVG îl folosește).
+ */
+interface Props {
+  id?: string;
+  size?: number;
+  animate?: boolean;
+  class?: string;
+}
+const { id = 'logo', size = 44, animate = true, class: cls } = Astro.props;
+const g = `${id}-gold`;
+---
+
+<svg
+  class:list={['logo', { 'logo--animate': animate }, cls]}
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id={g} x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F7E7B4"></stop>
+      <stop offset=".45" stop-color="#D9B15C"></stop>
+      <stop offset="1" stop-color="#9A7430"></stop>
+    </linearGradient>
+  </defs>
+  <g stroke={`url(#${g})`} stroke-linecap="round" stroke-linejoin="round">
+    <!-- arcada exterioară -->
+    <path class="logo__arch" pathLength="1" d="M10 58V31a22 22 0 0 1 44 0v27" stroke-width="2.4"></path>
+    <!-- arcada interioară, fină -->
+    <path class="logo__arch logo__arch--inner" pathLength="1" d="M15.5 58V31.5a16.5 16.5 0 0 1 33 0V58" stroke-width="1" opacity=".55"></path>
+    <!-- baza -->
+    <path class="logo__base" d="M6 58h52" stroke-width="2.4"></path>
+    <!-- coroana -->
+    <path class="logo__crown" d="M25 25l2.3-5.5 4.7 3.6 4.7-3.6L39 25z" stroke-width="1.3" fill={`url(#${g})`}></path>
+    <!-- monograma AH -->
+    <path class="logo__mono" d="M20 53L27.5 30.5L35 53M22.6 45.2H44.5M35 30.5V53M44.5 30.5V53" stroke-width="2.6"></path>
+  </g>
+</svg>
+
+<style>
+  .logo {
+    flex: none;
+    overflow: visible;
+  }
+
+  .logo--animate .logo__arch {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: logo-draw 1.6s var(--ease) 0.15s forwards;
+  }
+  .logo--animate .logo__arch--inner {
+    animation-delay: 0.35s;
+  }
+  .logo--animate .logo__base {
+    transform-origin: 32px 58px;
+    transform: scaleX(0);
+    animation: logo-base 0.9s var(--ease) 0.1s forwards;
+  }
+  .logo--animate .logo__mono,
+  .logo--animate .logo__crown {
+    opacity: 0;
+    animation: logo-fade 0.8s var(--ease) 0.7s forwards;
+  }
+  .logo--animate .logo__crown {
+    transform-origin: 32px 25px;
+    animation-name: logo-crown;
+    animation-delay: 1.05s;
+  }
+
+  @keyframes logo-draw {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes logo-base {
+    to { transform: scaleX(1); }
+  }
+  @keyframes logo-fade {
+    to { opacity: 1; }
+  }
+  @keyframes logo-crown {
+    from { opacity: 0; transform: translateY(4px) scale(0.6); }
+    to { opacity: 1; transform: none; }
+  }
+</style>

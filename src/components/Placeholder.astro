@@ -1,0 +1,45 @@
+---
+/* Secțiune temporară — ține locul până o construim */
+interface Props {
+  id: string;
+  num: string;
+  title: string;
+}
+const { id, num, title } = Astro.props;
+---
+
+<section id={id} class="ph">
+  <div class="container">
+    <div class="ph__card paper">
+      <span class="ph__num">{num}</span>
+      <h2>{title}</h2>
+      <p>Această secțiune o construim în pașii următori.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ph {
+    padding-block: 4rem;
+  }
+  .ph__card {
+    padding: clamp(2rem, 6vw, 3.5rem);
+    min-height: 40vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+  .ph__num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--gold-deep);
+  }
+  h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+  p {
+    color: var(--ink-muted);
+  }
+</style>

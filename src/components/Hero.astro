@@ -1,0 +1,365 @@
+---
+/* Hero — bleumarin, pe două coloane: text în stânga, o arcadă cu carduri în dreapta */
+
+// Un singur val, de 2x lățime, care curge la infinit
+const waveWidth = 2880;
+const period = 720;
+let wave = `M0 40 Q${period / 4} 10 ${period / 2} 40`;
+for (let x = period / 2; x < waveWidth; x += period / 2) wave += ` T${x + period / 2} 40`;
+
+const cards = [
+  {
+    title: 'Capital pentru pornire',
+    text: 'Finanțăm ideile cu potențial real.',
+    icon: '<path d="M12 3v18M17 7.5c0-1.9-2.2-3.5-5-3.5s-5 1.6-5 3.5 2.2 3 5 3.5 5 1.6 5 3.5-2.2 3.5-5 3.5-5-1.6-5-3.5"/>',
+  },
+  {
+    title: 'Incubare & mentorat',
+    text: 'Strategie, rețea și sprijin practic.',
+    icon: '<path d="M12 21c4.5-2.5 7-6 7-10a7 7 0 0 0-14 0c0 4 2.5 7.5 7 10z"/><path d="M12 8v5M9.5 10.5h5"/>',
+  },
+  {
+    title: 'Parteneri prin participații',
+    text: 'Câștigăm doar când câștigi și tu.',
+    icon: '<path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="9"/>',
+  },
+];
+---
+
+<section class="hero theme-dark" id="acasa" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true">
+    <svg class="hero__wave" viewBox={`0 0 ${waveWidth} 80`} fill="none" preserveAspectRatio="none">
+      <path d={wave}></path>
+    </svg>
+    <!-- trecerea curbată spre fundalul crem -->
+    <svg class="hero__edge" viewBox="0 0 1440 70" preserveAspectRatio="none">
+      <path class="hero__edge-fill" d="M0 70V44Q720 -6 1440 44V70Z"></path>
+      <path class="hero__edge-line" d="M0 44Q720 -6 1440 44"></path>
+    </svg>
+  </div>
+
+  <div class="hero__grid container">
+    <div class="hero__text">
+      <p class="hero__eyebrow reveal" style="--d:.1s">
+        <span class="diamond"></span>
+        Fond de investiții privat · Incubator
+      </p>
+
+      <h1 id="hero-title" class="hero__title reveal" style="--d:.2s">
+        Ai o idee bună de afaceri?
+        <span class="gold-text">Noi aducem capitalul.</span>
+      </h1>
+
+      <p class="hero__lead reveal" style="--d:.35s">
+        Investim în antreprenori cu idei solide. Primești capital, mentorat și un partener care crede
+        în proiectul tău pe termen lung.
+      </p>
+
+      <div class="hero__actions reveal" style="--d:.5s">
+        <a class="btn btn--gold" href="#aplica">
+          Aplică pentru finanțare
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <a class="btn btn--ghost" href="#cum-functioneaza">Cum funcționează</a>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="arch" aria-hidden="true">
+        <span class="arch__key"></span>
+      </div>
+
+      <ul class="hero__cards">
+        {cards.map((c, i) => (
+          <li class={`card card--${i + 1} glass reveal`} style={`--d:${0.7 + i * 0.15}s`}>
+            <span class="card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={c.icon} />
+            </span>
+            <span class="card__body">
+              <span class="card__title">{c.title}</span>
+              <span class="card__text">{c.text}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: calc(var(--nav-h) + clamp(2rem, 6vh, 4rem)) 0 clamp(5rem, 10vh, 7rem);
+    background:
+      radial-gradient(60% 60% at 80% 55%, rgba(28, 42, 116, 0.8), transparent 70%),
+      radial-gradient(40% 35% at 95% 5%, rgba(201, 159, 74, 0.12), transparent 70%),
+      radial-gradient(45% 50% at 0% 100%, rgba(28, 42, 116, 0.45), transparent 70%),
+      var(--navy-950);
+  }
+
+  /* ---------- Fundal ---------- */
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .hero__wave {
+    position: absolute;
+    left: 0;
+    bottom: 64px;
+    width: 200%;
+    height: 70px;
+    animation: wave-flow 30s linear infinite;
+  }
+  .hero__wave path {
+    stroke: var(--gold-500);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.3;
+  }
+  .hero__edge {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: clamp(36px, 5vw, 70px);
+  }
+  .hero__edge-fill {
+    fill: var(--cream);
+  }
+  .hero__edge-line {
+    fill: none;
+    stroke: var(--gold-500);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.6;
+  }
+  @keyframes wave-flow {
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---------- Grilă ---------- */
+  .hero__grid {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  /* ---------- Text ---------- */
+  .hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .diamond {
+    width: 6px;
+    height: 6px;
+    flex: none;
+    background: var(--gold-300);
+    transform: rotate(45deg);
+    box-shadow: 0 0 10px rgba(228, 195, 109, 0.8);
+  }
+
+  .hero__title {
+    margin-top: 1.4rem;
+    font-size: clamp(2.5rem, 5.6vw, 4.6rem);
+    line-height: 1.04;
+  }
+  .hero__title .gold-text {
+    display: block;
+  }
+
+  .hero__lead {
+    max-width: 34rem;
+    margin-top: 1.3rem;
+    font-size: clamp(1rem, 2vw, 1.12rem);
+    color: var(--muted);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  /* ---------- Arcada ---------- */
+  .hero__visual {
+    position: relative;
+    width: min(100%, 420px);
+    margin-inline: auto;
+    padding: 7.5rem 1rem 1.25rem;
+  }
+
+  .arch {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(228, 195, 109, 0.5);
+    border-bottom: 0;
+    border-radius: 999px 999px 0 0;
+    background:
+      radial-gradient(70% 55% at 50% 30%, rgba(201, 159, 74, 0.16), transparent 70%),
+      linear-gradient(180deg, rgba(28, 42, 116, 0.55), rgba(6, 10, 26, 0) 85%);
+    animation: arch-in 1.4s var(--ease) 0.3s both;
+  }
+  /* arcada interioară, fină */
+  .arch::before {
+    content: '';
+    position: absolute;
+    inset: 14px 14px 0;
+    border: 1px solid rgba(228, 195, 109, 0.2);
+    border-bottom: 0;
+    border-radius: inherit;
+  }
+  /* reflex auriu care se plimbă lent pe arcadă */
+  .arch::after {
+    content: '';
+    position: absolute;
+    inset: -1px -1px 0;
+    border-radius: inherit;
+    padding: 1px;
+    padding-bottom: 0;
+    background: conic-gradient(from var(--a, 0deg) at 50% 50%, transparent 0deg, #f7e7b4 25deg, transparent 50deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0.8;
+    animation: arch-shine 8s linear infinite;
+  }
+  /* „cheia de boltă” */
+  .arch__key {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    background: var(--gold-100);
+    box-shadow: 0 0 14px 3px rgba(228, 195, 109, 0.55);
+    transform: translateX(-50%) rotate(45deg);
+  }
+
+  @property --a {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
+  @keyframes arch-shine {
+    to { --a: 360deg; }
+  }
+  @keyframes arch-in {
+    from { opacity: 0; transform: translateY(24px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* ---------- Carduri ---------- */
+  .hero__cards {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem 1.1rem;
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+    transition: transform 0.5s var(--ease), border-color 0.5s;
+  }
+  .card:hover {
+    border-color: rgba(228, 195, 109, 0.45);
+  }
+  .card__icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    background: radial-gradient(circle at 30% 30%, rgba(228, 195, 109, 0.25), rgba(228, 195, 109, 0.04));
+    color: var(--gold-300);
+  }
+  .card__icon svg {
+    width: 21px;
+    height: 21px;
+  }
+  .card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .card__title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.15;
+  }
+  .card__text {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* ---------- Mobil ---------- */
+  @media (max-width: 479px) {
+    .hero__actions {
+      flex-direction: column;
+    }
+    .hero__actions .btn {
+      --pad-y: 1rem;
+    }
+  }
+
+  /* ---------- Desktop: două coloane, carduri plutitoare ---------- */
+  @media (min-width: 1024px) {
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+    }
+    .hero__grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+    }
+    .hero__visual {
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 4 / 5;
+      margin: 0 0 0 auto;
+      padding: 0;
+    }
+    .hero__cards {
+      position: absolute;
+      inset: 0;
+      display: block;
+    }
+    .card {
+      position: absolute;
+      width: 270px;
+      animation: fade-up 0.9s var(--ease) var(--d) forwards, float 7s ease-in-out calc(var(--d) + 1s) infinite;
+    }
+    .card--1 { top: 26%; left: -22%; }
+    .card--2 { top: 50%; right: -16%; animation-duration: 0.9s, 8s; }
+    .card--3 { bottom: 7%; left: -8%; animation-duration: 0.9s, 9s; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+</style>
