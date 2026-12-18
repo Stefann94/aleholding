@@ -9,33 +9,12 @@ const links = [
   { href: '#contact', label: 'Contact', desc: 'Scrie-ne, îți răspundem' },
 ];
 
-// Mesaje din banda de sus. <b> = evidențiat.
-const ticker = [
-  'Ai o idee de afaceri? <b>Aplică pentru finanțare</b>',
-  '<b>Capital</b> · Mentorat · Parteneriat pe termen lung',
-  'Fond de investiții privat & <b>incubator de afaceri</b>',
-  'Investim în <b>antreprenori cu idei solide</b>',
-];
-
 const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 ---
 
 <div class="nav" data-nav>
   <header class="head">
-    <!-- 1. Bandă de mesaje care derulează -->
-    <div class="ticker" aria-label="Anunțuri">
-      <div class="ticker__track">
-        {[0, 1].map((copy) => (
-          <ul class="ticker__group" aria-hidden={copy === 1 ? 'true' : undefined}>
-            {[...ticker, ...ticker].map((t) => (
-              <li set:html={t} />
-            ))}
-          </ul>
-        ))}
-      </div>
-    </div>
-
-    <!-- 2. Rând principal: stânga · logo centrat · dreapta -->
+    <!-- 1. Rând principal: stânga · logo centrat · dreapta -->
     <div class="main container">
       <div class="main__left">
         <button
@@ -65,7 +44,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
       </a>
 
       <div class="main__right">
-        <a class="btn btn--light cta" href="#aplica">
+        <a class="btn cta" href="#aplica">
           <span class="cta__long">Aplică pentru finanțare</span>
           <span class="cta__short">Aplică</span>
           <span class="cta__icon" aria-hidden="true">
@@ -76,7 +55,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
       </div>
     </div>
 
-    <!-- 3. Rând de linkuri centrate (desktop) -->
+    <!-- 2. Rând de linkuri centrate (desktop) -->
     <nav class="links container" aria-label="Navigare principală" data-links>
       <ul>
         {links.map((l) => (
@@ -140,61 +119,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     outline-color: var(--blue-light);
   }
 
-  /* ---------- 1. Bandă de mesaje ---------- */
-  .ticker {
-    height: var(--ticker-h);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    background: var(--navy-950);
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.72);
-    white-space: nowrap;
-    transition: margin-top 0.4s var(--ease);
-  }
-  /* la scroll, banda se ascunde în sus */
-  .nav.is-scrolled .ticker {
-    margin-top: calc(-1 * var(--ticker-h));
-  }
-  .ticker__track {
-    display: flex;
-    width: max-content;
-    animation: ticker 60s linear infinite;
-  }
-  .ticker:hover .ticker__track {
-    animation-play-state: paused;
-  }
-  .ticker__group {
-    display: flex;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .ticker__group li {
-    display: flex;
-    align-items: center;
-    gap: 2.25rem;
-    padding-right: 2.25rem;
-  }
-  /* separator „•” între mesaje */
-  .ticker__group li::after {
-    content: '';
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.35);
-  }
-  .ticker :global(b) {
-    margin-inline: 0.3em;
-    font-weight: 800;
-    color: var(--blue-light);
-  }
-  @keyframes ticker {
-    to { transform: translateX(-50%); }
-  }
-
-  /* ---------- 2. Rând principal ---------- */
+  /* ---------- 1. Rând principal ---------- */
   .main {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -217,32 +142,35 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   }
 
   /* ---------- „Programează o discuție” ----------
-     Contur luminos; la hover conturul devine un gradient care se rotește. */
+     Buton secundar, cu contur. Conturul e desenat cu border real + fundal
+     „padding-box / border-box” pe același element → margini curate pe toată
+     forma de pastilă. La hover (doar cu mouse) conturul devine un gradient
+     care se rotește. Fără strălucire. */
+  @property --talk-fill {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: #2c3654;
+  }
+  @property --ang {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
   .talk {
-    position: relative;
-    isolation: isolate;
+    --talk-fill: #2c3654; /* bleumarin + 12% alb, opac */
     display: none;
     align-items: center;
     gap: 0.6rem;
-    padding: 0.38rem 1.15rem 0.38rem 0.38rem;
+    padding: calc(0.38rem - 1px) 1.15rem calc(0.38rem - 1px) calc(0.38rem - 1px);
+    border: 1px solid transparent;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.07);
+    background:
+      linear-gradient(var(--talk-fill), var(--talk-fill)) padding-box,
+      linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)) border-box;
     font-size: 0.86rem;
     font-weight: 700;
     color: var(--white);
-    transition: background-color 0.3s, transform 0.3s var(--ease), box-shadow 0.3s;
-  }
-  .talk::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    padding: 1.5px;
-    border-radius: inherit;
-    background: rgba(143, 168, 255, 0.55);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    transition: --talk-fill 0.3s, transform 0.3s var(--ease);
   }
   .talk__icon {
     display: grid;
@@ -250,32 +178,31 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background: rgba(143, 168, 255, 0.18);
-    color: var(--blue-light);
+    background: var(--white);
+    color: var(--navy-900);
     transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ease);
   }
   .talk__icon svg {
     width: 16px;
     height: 16px;
   }
-  .talk:hover {
-    background: rgba(255, 255, 255, 0.12);
-    transform: translateY(-1px);
-    box-shadow: 0 10px 26px -12px rgba(143, 168, 255, 0.6);
+  .talk:focus-visible {
+    --talk-fill: #3a4462;
   }
-  .talk:hover::before {
-    background: conic-gradient(from var(--ang), #8fa8ff, #ffffff, #2c4fd6, #8fa8ff);
-    animation: talk-spin 2.4s linear infinite;
-  }
-  .talk:hover .talk__icon {
-    background: var(--blue-light);
-    color: var(--navy-900);
-    transform: rotate(-10deg) scale(1.06);
-  }
-  @property --ang {
-    syntax: '<angle>';
-    inherits: false;
-    initial-value: 0deg;
+  @media (hover: hover) and (pointer: fine) {
+    .talk:hover {
+      --talk-fill: #3a4462; /* bleumarin + 18% alb */
+      transform: translateY(-1px);
+      background:
+        linear-gradient(var(--talk-fill), var(--talk-fill)) padding-box,
+        conic-gradient(from var(--ang), #8fa8ff, #ffffff, #2c4fd6, #8fa8ff) border-box;
+      animation: talk-spin 2.4s linear infinite;
+    }
+    .talk:hover .talk__icon {
+      background: var(--white);
+      color: var(--blue);
+      transform: rotate(-10deg) scale(1.06);
+    }
   }
   @keyframes talk-spin {
     to { --ang: 360deg; }
@@ -317,58 +244,94 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   }
 
   /* ---------- „Aplică pentru finanțare” ----------
-     Alb cu halou albastru; la hover se umple cu albastru de la stânga,
-     iar săgeata iese prin dreapta și intră una nouă prin stânga. */
+     Alb, cu un inel alb fin. La hover (doar cu mouse), albul se estompează și
+     rămâne un „lichid” albastru care curge continuu înăuntru.
+     Albul + lichidul sunt în fundalul ACELUIAȘI element → un singur contur,
+     margini curate. Fără strălucire: doar o umbră neutră. */
+  @property --cover {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: #fff;
+  }
+  /* pozițiile celor 4 „pete” de lichid */
+  @property --x1 { syntax: '<percentage>'; inherits: false; initial-value: 15%; }
+  @property --y1 { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+  @property --x2 { syntax: '<percentage>'; inherits: false; initial-value: 80%; }
+  @property --y2 { syntax: '<percentage>'; inherits: false; initial-value: 30%; }
+  @property --x3 { syntax: '<percentage>'; inherits: false; initial-value: 45%; }
+  @property --y3 { syntax: '<percentage>'; inherits: false; initial-value: 90%; }
+  @property --x4 { syntax: '<percentage>'; inherits: false; initial-value: 60%; }
+  @property --y4 { syntax: '<percentage>'; inherits: false; initial-value: 10%; }
   .cta {
     --pad-y: 0.32rem;
     --pad-x: 0.95rem;
-    isolation: isolate;
-    overflow: hidden;
+    --cover: #fff;
     gap: 0.6rem;
     padding-right: 0.32rem;
     border-radius: 999px;
+    color: var(--navy-900);
     font-size: 0.84rem;
-    box-shadow: 0 0 0 4px rgba(143, 168, 255, 0.2), 0 8px 22px -8px rgba(0, 0, 0, 0.55);
-    transition: color 0.35s var(--ease), box-shadow 0.35s var(--ease), transform 0.35s var(--ease);
+    background-color: var(--blue);
+    background-image:
+      /* stratul alb, care se estompează uniform la hover */
+      linear-gradient(var(--cover), var(--cover)),
+      /* lichidul: 4 pete care se plimbă pe loc — nuanțe alese ca textul alb să rămână lizibil */
+      radial-gradient(45% 120% at var(--x1) var(--y1), #4f6ff0 0%, rgba(79, 111, 240, 0) 70%),
+      radial-gradient(40% 140% at var(--x2) var(--y2), #1a34a8 0%, rgba(26, 52, 168, 0) 70%),
+      radial-gradient(35% 120% at var(--x3) var(--y3), #5875f2 0%, rgba(88, 117, 242, 0) 70%),
+      radial-gradient(50% 150% at var(--x4) var(--y4), #2340c4 0%, rgba(35, 64, 196, 0) 70%);
+    background-repeat: no-repeat;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22), 0 6px 16px -8px rgba(0, 0, 0, 0.45);
+    animation:
+      blob1 4.2s ease-in-out infinite,
+      blob2 5.6s ease-in-out infinite,
+      blob3 4.9s ease-in-out infinite,
+      blob4 6.3s ease-in-out infinite;
+    animation-play-state: paused;
+    transition:
+      --cover 0.4s var(--ease),
+      color 0.3s var(--ease),
+      box-shadow 0.35s var(--ease),
+      transform 0.35s var(--ease);
   }
-  /* umplerea albastră */
-  .cta::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: var(--blue);
-    transform: scaleX(0);
-    transform-origin: right;
-    transition: transform 0.5s var(--ease);
-  }
-  /* reflex care trece periodic peste buton, ca să atragă privirea */
-  .cta::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(110deg, transparent 35%, rgba(44, 79, 214, 0.22) 50%, transparent 65%);
-    transform: translateX(-100%);
-    animation: cta-shine 6s ease-in-out 2s infinite;
-  }
-  .cta:hover {
+  .cta:focus-visible {
+    --cover: rgba(255, 255, 255, 0);
     color: var(--white);
-    background: var(--white);
-    transform: translateY(-1px);
-    box-shadow: 0 0 0 6px rgba(143, 168, 255, 0.3), 0 14px 30px -10px rgba(44, 79, 214, 0.85);
   }
-  .cta:hover::before {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-  .cta:hover::after {
-    opacity: 0;
+  @media (hover: hover) and (pointer: fine) {
+    .cta:hover {
+      --cover: rgba(255, 255, 255, 0);
+      color: var(--white);
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.32), 0 8px 18px -8px rgba(0, 0, 0, 0.5);
+      animation-play-state: running;
+    }
   }
 
+  /* fiecare pată descrie o buclă proprie, cu durată diferită → mișcare organică, fără direcție */
+  @keyframes blob1 {
+    0%, 100% { --x1: 15%; --y1: 50%; }
+    33% { --x1: 40%; --y1: 15%; }
+    66% { --x1: 25%; --y1: 90%; }
+  }
+  @keyframes blob2 {
+    0%, 100% { --x2: 80%; --y2: 30%; }
+    33% { --x2: 60%; --y2: 85%; }
+    66% { --x2: 92%; --y2: 60%; }
+  }
+  @keyframes blob3 {
+    0%, 100% { --x3: 45%; --y3: 90%; }
+    33% { --x3: 20%; --y3: 35%; }
+    66% { --x3: 68%; --y3: 25%; }
+  }
+  @keyframes blob4 {
+    0%, 100% { --x4: 60%; --y4: 10%; }
+    33% { --x4: 88%; --y4: 55%; }
+    66% { --x4: 35%; --y4: 20%; }
+  }
+
+  /* --- săgeata: iese prin dreapta, intră una nouă prin stânga --- */
   .cta__icon {
-    position: relative;
     display: grid;
     place-items: center;
     width: 30px;
@@ -377,7 +340,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     border-radius: 50%;
     background: var(--navy-900);
     color: var(--white);
-    transition: background-color 0.35s, color 0.35s;
+    transition: background-color 0.3s, color 0.3s;
   }
   .cta__icon :global(svg) {
     grid-area: 1 / 1;
@@ -385,24 +348,30 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     height: 15px;
     transition: transform 0.45s var(--ease);
   }
-  .cta__icon :global(svg:last-child) {
+  .cta .cta__icon :global(svg:first-child) {
+    transform: none;
+  }
+  .cta .cta__icon :global(svg:last-child) {
     transform: translateX(-200%);
   }
-  .cta:hover .cta__icon {
+  .cta:focus-visible .cta__icon {
     background: var(--white);
     color: var(--blue);
   }
-  .cta:hover .cta__icon :global(svg:first-child) {
-    transform: translateX(200%);
-  }
-  .cta:hover .cta__icon :global(svg:last-child) {
-    transform: none;
+  @media (hover: hover) and (pointer: fine) {
+    /* cercul săgeții devine alb pe lichid, pentru contrast */
+    .cta:hover .cta__icon {
+      background: var(--white);
+      color: var(--blue);
+    }
+    .cta:hover .cta__icon :global(svg:first-child) {
+      transform: translateX(200%);
+    }
+    .cta:hover .cta__icon :global(svg:last-child) {
+      transform: none;
+    }
   }
 
-  @keyframes cta-shine {
-    0%, 70% { transform: translateX(-100%); }
-    90%, 100% { transform: translateX(100%); }
-  }
   .cta__long {
     display: none;
   }
@@ -447,7 +416,7 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     transform: rotate(-45deg);
   }
 
-  /* ---------- 3. Rând de linkuri (desktop) ---------- */
+  /* ---------- 2. Rând de linkuri (desktop) ---------- */
   .links {
     position: relative;
     display: none;
