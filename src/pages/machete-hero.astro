@@ -1,0 +1,1125 @@
+---
+/* Pagină internă de lucru: variante de hero cu poze de pe Unsplash (provizorii). Nu se indexează. */
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+
+const img = (id: string, w = 1200) =>
+  `https://images.unsplash.com/photo-${id}?w=${w}&q=70&auto=format&fit=crop`;
+
+const P = {
+  meeting: '1551836022-d5d88e9218df', // două femei la o discuție
+  towers: '1486406146926-c627a92ad1ab', // clădiri de birouri
+  whiteboard: '1552664730-d307ca884978', // idei pe tablă
+  highfive: '1600880292203-757bb62b4baf', // parteneri care bat palma
+  pitch: '1542744173-8e7e53415bb0', // prezentare în fața echipei
+  planning: '1454165804606-c3d57bc86b40', // plan pe hârtie + laptop
+  talk: '1517245386807-bb43f82c33c4', // discuție la masă
+  hands: '1600880292089-90a7e086ee0c', // mâini unite — parteneriat
+};
+
+const variants = [
+  { key: 'h1', name: '1 · Clasic: text + fotografie', desc: 'Textul în stânga, o fotografie mare în dreapta și un card cu beneficiile peste colțul pozei. Echilibrat și ușor de citit.' },
+  { key: 'h2', name: '2 · Fotografie pe tot ecranul', desc: 'Poza acoperă tot fundalul, cu un voal bleumarin peste ea; textul e alb. Foarte impactant, aspect de fond de investiții mare.' },
+  { key: 'h3', name: '3 · Centrat + panoramă', desc: 'Titlul centrat sus, dedesubt o fotografie lată, cu trei carduri care stau pe marginea ei de jos.' },
+  { key: 'h4', name: '4 · Mozaic de fotografii', desc: 'Textul în stânga, în dreapta trei poze așezate ca un mozaic. Arată „viu”: oameni, idei, parteneriate.' },
+  { key: 'h5', tone: 'dark', name: '5 · Bleumarin cu fotografie la margine', desc: 'Fundal bleumarin, textul alb în stânga; fotografia ocupă jumătatea din dreapta și se topește în fundal.' },
+  { key: 'h5a', tone: 'light', name: '5A · Crem cald + bleumarin', desc: 'Varianta 5 pe un fundal crem cald. Navbar-ul bleumarin rămâne sus, iar hero-ul luminos face contrast cu el. Elegant, aerisit, prietenos.' },
+  { key: 'h5b', tone: 'dark', name: '5B · Antracit + albastru', desc: 'Gri-negru neutru (antracit) în loc de bleumarin. Navbar-ul bleumarin se distinge de hero, iar albastrul rămâne doar ca accent. Foarte sobru, „premium tech”.' },
+  { key: 'h5c', tone: 'dark', name: '5C · Verde petrol + mentă', desc: 'Verde închis, petrol, cu accent verde-mentă. Transmite creștere și bani; se leagă bine de bleumarinul din navbar.' },
+  { key: 'h5d', tone: 'dark', name: '5D · Bordo + șampanie', desc: 'Bordo închis cu accent cald, culoarea șampaniei. Clasic de bancă privată, foarte distinctiv lângă bleumarin.' },
+  { key: 'h5e', tone: 'light', name: '5E · Alb-gheață + albastru + coral', desc: 'Fundal alb cu o tentă rece de albastru; albastrul nostru în titlu și câteva detalii coral (complementarul albastrului). Proaspăt, modern, foarte „fintech”.' },
+  { key: 'h5f', tone: 'dark', name: '5F · Albastrul nostru + galben', desc: 'Hero-ul chiar în albastrul nostru vibrant, sub navbar-ul bleumarin, cu accent galben cald. Albastru + galben e una dintre cele mai bune combinații: energic și încrezător.' },
+  { key: 'h5g', tone: 'light', name: '5G · Lavandă + albastru', desc: 'Lavandă foarte deschisă, înrudită cu albastrul (aceeași familie), cu detalii violet-albăstrui. Elegant, calm, diferit fără să rupă armonia.' },
+  { key: 'h5h', tone: 'light', name: '5H · Piersică + albastru', desc: 'Fundal piersică foarte deschis — o nuanță caldă care face contrast frumos cu albastrul rece. Prietenos și uman, potrivit pentru antreprenori.' },
+  { key: 'h6', name: '6 · Fotografie mare cu card peste', desc: 'O fotografie mare, cu colțuri rotunjite; textul stă într-un card alb, așezat peste poză, jos în stânga.' },
+  { key: 'h7', name: '7 · Tipografic, cu poze în text', desc: 'Titlul mare e „vedeta”, iar în interiorul lui sunt mici poze rotunjite, ca niște pastile. Modern și memorabil.' },
+];
+
+const benefits = ['Capital pentru pornire', 'Incubare & mentorat', 'Parteneriat pe termen lung'];
+const benefitTexts = ['Finanțăm ideile cu potențial real.', 'Strategie, rețea și sprijin practic.', 'Câștigăm doar când câștigi și tu.'];
+
+const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+const check = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+---
+
+<Base title="Machete hero — Ale Holding" description="Variante de hero pentru comparație." noindex>
+  <main class="page">
+    <header class="intro wrap">
+      <h1>Machete hero</h1>
+      <p>
+        7 variante, fiecare pe desktop și pe mobil. Pozele sunt provizorii, luate de pe Unsplash — ulterior le
+        înlocuim cu poze generate sau reale.
+      </p>
+      <nav class="jump" aria-label="Sari la variantă">
+        {variants.map((v) => <a href={`#${v.key}`}>{v.name.split(' ')[0]}</a>)}
+      </nav>
+    </header>
+
+    {variants.map((v) => (
+      <section class="variant wrap" id={v.key}>
+        <div class="variant__head">
+          <h2>{v.name}</h2>
+          <p>{v.desc}</p>
+        </div>
+
+        <div class="frames">
+          {['desk', 'mob'].map((dev) => (
+            <div class={`frame frame--${dev}`}>
+              <span class="frame__label">{dev === 'desk' ? 'Desktop' : 'Mobil'}</span>
+              <div class="frame__scroll">
+                <div class="stage">
+                  <!-- navbar simplificat, doar pentru context -->
+                  <div class="mnav">
+                    <div class="mnav__main">
+                      <span class="mnav__left">
+                        <span class="mnav__burger"><i></i><i></i></span>
+                        <span class="mnav__talk">Programează o discuție</span>
+                      </span>
+                      <span class="mnav__brand">
+                        <Logo id={`${v.key}-${dev}`} size={34} tone="light" animate={false} />
+                        <span><b>Ale</b>Holding</span>
+                      </span>
+                      <span class="mnav__cta">
+                        <span class="mnav__cta-long">Aplică pentru finanțare</span>
+                        <span class="mnav__cta-short">Aplică</span>
+                      </span>
+                    </div>
+                    <div class="mnav__links">
+                      <span>Cum funcționează</span><span>Ce finanțăm</span><span>Incubator</span><span>Despre noi</span><span>Contact</span>
+                    </div>
+                  </div>
+
+                  {/* ================= 1 · Clasic ================= */}
+                  {v.key === 'h1' && (
+                    <div class="hero h1">
+                      <div class="h1__text">
+                        <span class="eyebrow"><i></i>Fond de investiții privat · Incubator</span>
+                        <h3 class="title">Ai o idee bună de afaceri?<span>Noi aducem capitalul.</span></h3>
+                        <p class="lead">Investim în antreprenori cu idei solide. Primești capital, mentorat și un partener care crede în proiectul tău pe termen lung.</p>
+                        <div class="actions">
+                          <a class="btn btn--primary" href="#">Aplică pentru finanțare <Fragment set:html={arrow} /></a>
+                          <a class="btn btn--outline" href="#">Cum funcționează</a>
+                        </div>
+                      </div>
+                      <div class="h1__visual">
+                        <img src={img(P.meeting, 1000)} alt="" loading="lazy" />
+                        <ul class="benefits">
+                          {benefits.map((b, i) => (
+                            <li><span class="check" set:html={check} /><span><strong>{b}</strong><small>{benefitTexts[i]}</small></span></li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* ================= 2 · Fotografie pe tot ecranul ================= */}
+                  {v.key === 'h2' && (
+                    <div class="hero h2 dark">
+                      <img class="h2__bg" src={img(P.towers, 1800)} alt="" loading="lazy" />
+                      <div class="h2__veil"></div>
+                      <div class="h2__content">
+                        <span class="eyebrow"><i></i>Fond de investiții privat · Incubator</span>
+                        <h3 class="title">Ai o idee bună de afaceri?<span>Noi aducem capitalul.</span></h3>
+                        <p class="lead">Investim în antreprenori cu idei solide. Capital, mentorat și un partener pe termen lung.</p>
+                        <div class="actions">
+                          <a class="btn btn--light" href="#">Aplică pentru finanțare <Fragment set:html={arrow} /></a>
+                          <a class="btn btn--ghost-light" href="#">Cum funcționează</a>
+                        </div>
+                      </div>
+                      <ul class="h2__strip">
+                        {benefits.map((b) => <li><span class="check" set:html={check} />{b}</li>)}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* ================= 3 · Centrat + panoramă ================= */}
+                  {v.key === 'h3' && (
+                    <div class="hero h3">
+                      <div class="h3__text">
+                        <span class="eyebrow"><i></i>Fond de investiții privat · Incubator</span>
+                        <h3 class="title">Ai o idee bună de afaceri? <span>Noi aducem capitalul.</span></h3>
+                        <p class="lead">Investim în antreprenori cu idei solide. Primești capital, mentorat și un partener care crede în proiectul tău.</p>
+                        <div class="actions">
+                          <a class="btn btn--primary" href="#">Aplică pentru finanțare <Fragment set:html={arrow} /></a>
+                          <a class="btn btn--outline" href="#">Cum funcționează</a>
+                        </div>
+                      </div>
+                      <div class="h3__visual">
+                        <img src={img(P.whiteboard, 1800)} alt="" loading="lazy" />
+                        <ul class="h3__cards">
+                          {benefits.map((b, i) => (
+                            <li><span class="check" set:html={check} /><span><strong>{b}</strong><small>{benefitTexts[i]}</small></span></li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* ================= 4 · Mozaic ================= */}
+                  {v.key === 'h4' && (
+                    <div class="hero h4">
+                      <div class="h4__text">
+                        <span class="eyebrow"><i></i>Fond de investiții privat · Incubator</span>
+                        <h3 class="title">Ai o idee bună de afaceri?<span>Noi aducem capitalul.</span></h3>
+                        <p class="lead">Investim în antreprenori cu idei solide. Primești capital, mentorat și un partener care crede în proiectul tău pe termen lung.</p>
+                        <div class="actions">
+                          <a class="btn btn--primary" href="#">Aplică pentru finanțare <Fragment set:html={arrow} /></a>
+                          <a class="btn btn--outline" href="#">Cum funcționează</a>
+                        </div>
+                      </div>
+                      <div class="h4__grid">
+                        <img class="h4__a" src={img(P.pitch, 900)} alt="" loading="lazy" />
+                        <img class="h4__b" src={img(P.highfive, 700)} alt="" loading="lazy" />
+                        <img class="h4__c" src={img(P.planning, 700)} alt="" loading="lazy" />
+                        <span class="h4__badge"><span class="check" set:html={check} />Capital · Mentorat · Parteneriat</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* ================= 5 · Bleumarin cu fotografie la margine ================= */}
+                  {v.key.startsWith('h5') && (
+                    <div class={`hero h5 ${v.key} ${v.tone}`}>
+                      <div class="h5__photo">
+                        <img src={img(P.talk, 1400)} alt="" loading="lazy" />
+                      </div>
+                      <div class="h5__text">
+                        <span class="eyebrow"><i></i>Fond de investiții privat · Incubator</span>
+                        <h3 class="title">Ai o idee bună de afaceri?<span>Noi aducem capitalul.</span></h3>
+                        <p class="lead">Investim în antreprenori cu idei solide. Capital, mentorat și un partener care crede în proiectul tău pe termen lung.</p>
+                        <div class="actions">
+                          <a class={`btn ${v.tone === 'light' ? 'btn--primary' : 'btn--light'}`} href="#">Aplică pentru finanțare <Fragment set:html={arrow} /></a>
+                          <a class={`btn ${v.tone === 'light' ? 'btn--outline' : 'btn--ghost-light'}`} href="#">Cum funcționează</a>
+                        </div>
+                        <ul class="h5__list">
+                          {benefits.map((b) => <li><span class="check" set:html={check} />{b}</li>)}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* ================= 6 · Fotografie mare cu card peste ================= */}
+                  {v.key === 'h6' && (
+                    <div class="hero h6">
+                      <div class="h6__photo">
+                        <img src={img(P.hands, 1800)} alt="" loading="lazy" />
+                      </div>
+                      <div class="h6__card">
+                        <span class="eyebrow"><i></i>Fond de investiții privat · Incubator</span>
+                        <h3 class="title">Ai o idee bună de afaceri?<span>Noi aducem capitalul.</span></h3>
+                        <p class="lead">Capital, mentorat și un partener care crede în proiectul tău pe termen lung.</p>
+                        <div class="actions">
+                          <a class="btn btn--primary" href="#">Aplică pentru finanțare <Fragment set:html={arrow} /></a>
+                          <a class="btn btn--outline" href="#">Cum funcționează</a>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* ================= 7 · Tipografic cu poze în text ================= */}
+                  {v.key === 'h7' && (
+                    <div class="hero h7">
+                      <span class="eyebrow"><i></i>Fond de investiții privat · Incubator</span>
+                      <h3 class="h7__title">
+                        Ai o idee
+                        <img class="pill" src={img(P.whiteboard, 400)} alt="" loading="lazy" />
+                        bună de afaceri?
+                        <span class="h7__accent">
+                          Noi aducem
+                          <img class="pill" src={img(P.highfive, 400)} alt="" loading="lazy" />
+                          capitalul.
+                        </span>
+                      </h3>
+                      <p class="lead">Investim în antreprenori cu idei solide. Primești capital, mentorat și un partener care crede în proiectul tău pe termen lung.</p>
+                      <div class="actions">
+                        <a class="btn btn--primary" href="#">Aplică pentru finanțare <Fragment set:html={arrow} /></a>
+                        <a class="btn btn--outline" href="#">Cum funcționează</a>
+                      </div>
+                      <ul class="h7__row">
+                        {benefits.map((b) => <li><span class="check" set:html={check} />{b}</li>)}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <p class="credit wrap">Fotografii: Unsplash (provizorii, doar pentru machete).</p>
+  </main>
+</Base>
+
+<style>
+  .page {
+    padding-block: 3rem 5rem;
+    background: var(--surface);
+  }
+  .wrap {
+    width: min(1640px, 100% - 2.5rem);
+    margin-inline: auto;
+  }
+
+  /* ---------- Intro ---------- */
+  .intro h1 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+  }
+  .intro p {
+    margin-top: 0.5rem;
+    max-width: 52rem;
+    color: var(--ink-muted);
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .jump a {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-weight: 800;
+  }
+  .jump a:hover {
+    border-color: var(--navy-900);
+  }
+
+  .variant {
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .variant__head h2 {
+    font-size: 1.5rem;
+  }
+  .variant__head p {
+    margin-top: 0.35rem;
+    max-width: 56rem;
+    color: var(--ink-muted);
+  }
+  .credit {
+    margin-top: 4rem;
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+  }
+
+  .frames {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    align-items: start;
+  }
+  @media (min-width: 1560px) {
+    .frames {
+      grid-template-columns: 1fr 390px;
+    }
+  }
+  .frame__label {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .frame__scroll {
+    overflow-x: auto;
+    border-radius: 18px;
+    box-shadow: var(--shadow-md);
+  }
+  .frame--mob .frame__scroll {
+    max-width: 390px;
+    border-radius: 30px;
+    border: 7px solid #1b2236;
+  }
+
+  /* fiecare „ecran” e un container: layout-ul se adaptează la lățimea lui, nu a ferestrei */
+  .stage {
+    container-type: inline-size;
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+  }
+  .frame--desk .stage {
+    min-width: 1100px;
+  }
+
+  /* ================= Navbar simplificat ================= */
+  .mnav {
+    position: relative;
+    z-index: 3;
+    background: var(--navy-900);
+    color: var(--white);
+  }
+  .mnav__main {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 60px;
+    padding: 0 1rem;
+  }
+  .mnav__left {
+    display: flex;
+  }
+  .mnav__burger {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .mnav__burger i {
+    position: absolute;
+    left: 11px;
+    right: 11px;
+    height: 2px;
+    background: var(--white);
+  }
+  .mnav__burger i:first-child { top: 14px; }
+  .mnav__burger i:last-child { top: 21px; right: 15px; }
+  .mnav__talk {
+    display: none;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    background: #2c3654;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .mnav__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1.15rem;
+    font-weight: 300;
+    letter-spacing: -0.035em;
+  }
+  .mnav__brand :global(.logo) {
+    width: 28px;
+    height: 28px;
+  }
+  .mnav__brand b {
+    font-weight: 800;
+  }
+  .mnav__cta {
+    justify-self: end;
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--navy-900);
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22);
+  }
+  .mnav__cta-long,
+  .mnav__links {
+    display: none;
+  }
+  @container (min-width: 900px) {
+    .mnav__main {
+      height: 72px;
+      padding: 0 2rem;
+    }
+    .mnav__burger { display: none; }
+    .mnav__talk { display: inline-block; }
+    .mnav__cta-long { display: inline; }
+    .mnav__cta-short { display: none; }
+    .mnav__brand { font-size: 1.55rem; }
+    .mnav__brand :global(.logo) { width: 36px; height: 36px; }
+    .mnav__cta { padding: 0.7rem 1.2rem; font-size: 0.86rem; }
+    .mnav__links {
+      display: flex;
+      justify-content: center;
+      gap: 2.4rem;
+      height: 44px;
+      align-items: center;
+      margin: 0 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.68);
+    }
+  }
+
+  /* ================= Elemente comune hero ================= */
+  .hero {
+    position: relative;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--navy-900);
+  }
+  .eyebrow i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+  .title {
+    margin-top: 1.1rem;
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+  }
+  .title span {
+    display: block;
+    color: var(--blue);
+  }
+  .lead {
+    margin-top: 1rem;
+    max-width: 34rem;
+    font-size: 1rem;
+    color: var(--ink-muted);
+  }
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 1.6rem;
+  }
+  .actions .btn {
+    --pad-y: 0.95rem;
+  }
+  .check {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    flex: none;
+    border-radius: 7px;
+    background: var(--navy-900);
+    color: var(--white);
+  }
+  .check :global(svg) {
+    width: 13px;
+    height: 13px;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* versiuni pe fundal închis */
+  .dark .eyebrow {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--white);
+  }
+  .dark .eyebrow i {
+    background: var(--blue-light);
+  }
+  .dark .title {
+    color: var(--white);
+  }
+  .dark .title span {
+    color: var(--blue-light);
+  }
+  .dark .lead {
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .dark .check {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--white);
+  }
+  .btn--ghost-light {
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .btn--ghost-light:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  @container (min-width: 900px) {
+    .title {
+      font-size: 3.6rem;
+    }
+    .lead {
+      font-size: 1.1rem;
+    }
+    .actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .actions .btn {
+      --pad-y: 0.9rem;
+    }
+  }
+
+  /* ================= 1 · Clasic ================= */
+  .h1 {
+    display: grid;
+    gap: 2.5rem;
+    padding: 2rem 1.1rem 2.5rem;
+    background: linear-gradient(180deg, var(--white) 55%, var(--surface));
+  }
+  .h1__visual {
+    position: relative;
+  }
+  .h1__visual img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+  }
+  .benefits {
+    position: relative;
+    display: grid;
+    gap: 0.8rem;
+    margin: -2.5rem 0.75rem 0;
+    padding: 1.1rem 1.2rem;
+    list-style: none;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+  }
+  .benefits li,
+  .h3__cards li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+  .benefits strong,
+  .h3__cards strong {
+    display: block;
+  }
+  .benefits small,
+  .h3__cards small {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+  @container (min-width: 900px) {
+    .h1 {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 4rem;
+      padding: 4rem 3.5rem 4.5rem;
+    }
+    .h1__visual img {
+      aspect-ratio: 4 / 4.3;
+      border-radius: 24px;
+    }
+    .benefits {
+      position: absolute;
+      left: -3rem;
+      bottom: 2rem;
+      width: 290px;
+      margin: 0;
+    }
+  }
+
+  /* ================= 2 · Fotografie pe tot ecranul ================= */
+  .h2 {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 600px;
+    padding: 2rem 1.1rem 1.5rem;
+    overflow: hidden;
+  }
+  .h2__bg,
+  .h2__veil {
+    position: absolute;
+    inset: 0;
+  }
+  .h2__veil {
+    background: linear-gradient(180deg, rgba(10, 20, 48, 0.35) 0%, rgba(10, 20, 48, 0.85) 45%, rgba(10, 20, 48, 0.96) 100%);
+  }
+  .h2__content,
+  .h2__strip {
+    position: relative;
+  }
+  .h2__strip {
+    display: grid;
+    gap: 0.6rem;
+    margin: 2rem 0 0;
+    padding: 1.25rem 0 0;
+    list-style: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .h2__strip li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  @container (min-width: 900px) {
+    .h2 {
+      justify-content: center;
+      min-height: 640px;
+      padding: 4rem 3.5rem 0;
+    }
+    .h2__veil {
+      background: linear-gradient(90deg, rgba(10, 20, 48, 0.94) 0%, rgba(10, 20, 48, 0.82) 42%, rgba(10, 20, 48, 0.2) 100%);
+    }
+    .h2__content {
+      max-width: 40rem;
+    }
+    .h2__strip {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      padding: 1.4rem 0 1.6rem;
+    }
+  }
+
+  /* ================= 3 · Centrat + panoramă ================= */
+  .h3 {
+    padding: 2rem 1.1rem 2.5rem;
+    background: linear-gradient(180deg, var(--white), var(--surface));
+  }
+  .h3__text {
+    text-align: center;
+  }
+  .h3__text .lead {
+    margin-inline: auto;
+  }
+  .h3__visual {
+    position: relative;
+    margin-top: 2.25rem;
+  }
+  .h3__visual img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+  }
+  .h3__cards {
+    display: grid;
+    gap: 0.75rem;
+    margin: -2rem 0.75rem 0;
+    padding: 0;
+    list-style: none;
+    position: relative;
+  }
+  .h3__cards li {
+    padding: 1rem 1.1rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow-md);
+  }
+  @container (min-width: 900px) {
+    .h3 {
+      padding: 4rem 3.5rem 3rem;
+    }
+    .h3__text .title {
+      font-size: 3.8rem;
+    }
+    .h3__text .title span {
+      display: inline;
+    }
+    .h3__text .actions {
+      justify-content: center;
+    }
+    .h3__visual {
+      margin-top: 3rem;
+    }
+    .h3__visual img {
+      aspect-ratio: 21 / 8;
+      border-radius: 26px;
+    }
+    .h3__cards {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin: -3.5rem 3rem 0;
+    }
+  }
+
+  /* ================= 4 · Mozaic ================= */
+  .h4 {
+    display: grid;
+    gap: 2.25rem;
+    padding: 2rem 1.1rem 2.5rem;
+  }
+  .h4__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 0.6rem;
+    height: 320px;
+  }
+  .h4__grid img {
+    border-radius: 16px;
+  }
+  .h4__a {
+    grid-row: 1 / 3;
+  }
+  .h4__badge {
+    position: absolute;
+    left: 50%;
+    bottom: -1rem;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.6rem 1rem 0.6rem 0.6rem;
+    border-radius: 999px;
+    background: var(--white);
+    box-shadow: var(--shadow-md);
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  @container (min-width: 900px) {
+    .h4 {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      padding: 4rem 3.5rem 4.5rem;
+    }
+    .h4__grid {
+      height: 500px;
+      gap: 0.9rem;
+    }
+    .h4__grid img {
+      border-radius: 20px;
+    }
+    .h4__badge {
+      left: -2rem;
+      bottom: 2rem;
+      transform: none;
+      padding: 0.75rem 1.2rem 0.75rem 0.75rem;
+      font-size: 0.88rem;
+    }
+  }
+
+  /* ================= 5 · Bleumarin cu fotografie la margine ================= */
+  .h5 {
+    --bg: var(--navy-900);
+    --bg-0: rgba(15, 27, 61, 0);
+    --bg-55: rgba(15, 27, 61, 0.55);
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .h5__photo {
+    position: relative;
+    height: 240px;
+  }
+  .h5__photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--bg-0) 40%, var(--bg) 100%);
+  }
+  .h5__text {
+    position: relative;
+    padding: 0.5rem 1.1rem 2.5rem;
+  }
+  .h5__list {
+    display: grid;
+    gap: 0.6rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .h5__list li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  @container (min-width: 900px) {
+    .h5 {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+    }
+    .h5__photo {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 50%;
+      height: auto;
+    }
+    .h5__photo::after {
+      background: linear-gradient(90deg, var(--bg) 0%, var(--bg-55) 25%, var(--bg-0) 60%);
+    }
+    .h5__text {
+      width: 55%;
+      padding: 4rem 3.5rem;
+    }
+    .h5__list {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+  }
+
+  /* ---------- 5A · crem cald ---------- */
+  .h5a {
+    --bg: #f4efe6;
+    --bg-0: rgba(244, 239, 230, 0);
+    --bg-55: rgba(244, 239, 230, 0.55);
+  }
+  .h5a .eyebrow {
+    background: #e8dfcf;
+    color: var(--navy-900);
+  }
+  .h5a .eyebrow i {
+    background: var(--blue);
+  }
+  .h5a .h5__list {
+    color: var(--navy-900);
+  }
+
+  /* ---------- 5B · antracit ---------- */
+  .h5b {
+    --bg: #1c1f26;
+    --bg-0: rgba(28, 31, 38, 0);
+    --bg-55: rgba(28, 31, 38, 0.55);
+  }
+
+  /* ---------- 5C · verde petrol + mentă ---------- */
+  .h5c {
+    --bg: #0e3b3b;
+    --bg-0: rgba(14, 59, 59, 0);
+    --bg-55: rgba(14, 59, 59, 0.55);
+  }
+  .h5c .title span {
+    color: #6ee7c2;
+  }
+  .h5c .eyebrow i {
+    background: #6ee7c2;
+  }
+  .h5c .check {
+    background: rgba(110, 231, 194, 0.18);
+    color: #6ee7c2;
+  }
+  .h5c .btn--light {
+    color: #0e3b3b;
+  }
+
+  /* ---------- 5D · bordo + șampanie ---------- */
+  .h5d {
+    --bg: #3a1523;
+    --bg-0: rgba(58, 21, 35, 0);
+    --bg-55: rgba(58, 21, 35, 0.55);
+  }
+  .h5d .title span {
+    color: #f0cfa6;
+  }
+  .h5d .eyebrow i {
+    background: #f0cfa6;
+  }
+  .h5d .check {
+    background: rgba(240, 207, 166, 0.18);
+    color: #f0cfa6;
+  }
+  .h5d .btn--light {
+    color: #3a1523;
+  }
+
+  /* ---------- 5E · alb-gheață + coral ---------- */
+  .h5e {
+    --bg: #f3f6fd;
+    --bg-0: rgba(243, 246, 253, 0);
+    --bg-55: rgba(243, 246, 253, 0.55);
+  }
+  .h5e .eyebrow {
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+  }
+  .h5e .eyebrow i {
+    background: #ff6b4a;
+  }
+  .h5e .check {
+    background: #ff6b4a;
+  }
+  .h5e .h5__list {
+    color: var(--navy-900);
+  }
+
+  /* ---------- 5F · albastrul nostru + galben ---------- */
+  .h5f {
+    --bg: #2c4fd6;
+    --bg-0: rgba(44, 79, 214, 0);
+    --bg-55: rgba(44, 79, 214, 0.55);
+  }
+  .h5f .title span {
+    color: #ffd166;
+  }
+  .h5f .eyebrow {
+    background: rgba(255, 255, 255, 0.16);
+  }
+  .h5f .eyebrow i {
+    background: #ffd166;
+  }
+  .h5f .lead {
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .h5f .check {
+    background: #ffd166;
+    color: var(--navy-900);
+  }
+  .h5f .btn--light {
+    color: var(--navy-900);
+  }
+
+  /* ---------- 5G · lavandă ---------- */
+  .h5g {
+    --bg: #efedff;
+    --bg-0: rgba(239, 237, 255, 0);
+    --bg-55: rgba(239, 237, 255, 0.55);
+  }
+  .h5g .eyebrow {
+    background: #e0dbff;
+  }
+  .h5g .eyebrow i {
+    background: #6c5ce7;
+  }
+  .h5g .check {
+    background: #6c5ce7;
+  }
+  .h5g .h5__list {
+    color: var(--navy-900);
+  }
+
+  /* ---------- 5H · piersică ---------- */
+  .h5h {
+    --bg: #fcf0e6;
+    --bg-0: rgba(252, 240, 230, 0);
+    --bg-55: rgba(252, 240, 230, 0.55);
+  }
+  .h5h .eyebrow {
+    background: #f6dcc8;
+  }
+  .h5h .eyebrow i {
+    background: #f07a4a;
+  }
+  .h5h .check {
+    background: var(--blue);
+  }
+  .h5h .h5__list {
+    color: var(--navy-900);
+  }
+
+  /* ================= 6 · Fotografie mare cu card peste ================= */
+  .h6 {
+    padding: 1rem 0.75rem 2rem;
+    background: var(--surface);
+  }
+  .h6__photo {
+    height: 260px;
+    overflow: hidden;
+    border-radius: 22px;
+  }
+  .h6__card {
+    position: relative;
+    margin: -3.5rem 0.5rem 0;
+    padding: 1.5rem 1.25rem;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+  }
+  @container (min-width: 900px) {
+    .h6 {
+      padding: 1.5rem 1.5rem 2rem;
+    }
+    .h6__photo {
+      height: 620px;
+      border-radius: 28px;
+    }
+    .h6__card {
+      position: absolute;
+      left: 3.5rem;
+      bottom: 4rem;
+      width: 560px;
+      margin: 0;
+      padding: 2.25rem 2.25rem 2.5rem;
+      border-radius: 24px;
+    }
+    .h6__card .title {
+      font-size: 3rem;
+    }
+  }
+
+  /* ================= 7 · Tipografic cu poze în text ================= */
+  .h7 {
+    padding: 2.5rem 1.1rem 2.5rem;
+    text-align: center;
+    background: linear-gradient(180deg, var(--white), var(--surface));
+  }
+  .h7__title {
+    margin-top: 1.25rem;
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+  }
+  .h7__accent {
+    display: block;
+    color: var(--blue);
+  }
+  .pill {
+    display: inline-block;
+    width: 1.9em;
+    height: 0.9em;
+    margin: 0 0.08em;
+    border-radius: 999px;
+    vertical-align: -0.08em;
+    box-shadow: 0 6px 14px -8px rgba(15, 27, 61, 0.5);
+  }
+  .h7 .lead {
+    margin-inline: auto;
+  }
+  .h7__row {
+    display: grid;
+    gap: 0.6rem;
+    justify-content: center;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+  .h7__row li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  @container (min-width: 900px) {
+    .h7 {
+      padding: 5rem 3.5rem 4rem;
+    }
+    .h7__title {
+      font-size: 4.6rem;
+      line-height: 1.08;
+    }
+    .h7 .actions {
+      justify-content: center;
+    }
+    .h7__row {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+  }
+</style>
