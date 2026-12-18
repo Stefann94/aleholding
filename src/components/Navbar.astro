@@ -6,59 +6,90 @@ const links = [
   { href: '#ce-finantam', label: 'Ce finanțăm', desc: 'Domenii și tipuri de proiecte' },
   { href: '#incubator', label: 'Incubator', desc: 'Mentorat, resurse și rețea' },
   { href: '#despre', label: 'Despre noi', desc: 'Fondul și viziunea noastră' },
+  { href: '#contact', label: 'Contact', desc: 'Scrie-ne, îți răspundem' },
+];
+
+// Mesaje din banda de sus. <b> = evidențiat.
+const ticker = [
+  'Ai o idee de afaceri? <b>Aplică pentru finanțare</b>',
+  '<b>Capital</b> · Mentorat · Parteneriat pe termen lung',
+  'Fond de investiții privat & <b>incubator de afaceri</b>',
+  'Investim în <b>antreprenori cu idei solide</b>',
 ];
 
 const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 ---
 
-<header class="nav theme-dark" data-nav>
-  <div class="nav__bar container">
-    <a href="/" class="brand" aria-label="Ale Holding — pagina principală">
-      <Logo id="nav-logo" size={44} />
-      <span class="brand__text">
-        <span class="brand__name">Ale Holding</span>
-        <span class="brand__tag">Capital pentru idei bune</span>
-      </span>
-    </a>
+<div class="nav" data-nav>
+  <header class="head">
+    <!-- 1. Bandă de mesaje care derulează -->
+    <div class="ticker" aria-label="Anunțuri">
+      <div class="ticker__track">
+        {[0, 1].map((copy) => (
+          <ul class="ticker__group" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {[...ticker, ...ticker].map((t) => (
+              <li set:html={t} />
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
 
-    <nav class="nav__links" aria-label="Navigare principală" data-links>
+    <!-- 2. Rând principal: stânga · logo centrat · dreapta -->
+    <div class="main container">
+      <div class="main__left">
+        <button
+          class="burger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="meniu-mobil"
+          aria-label="Deschide meniul"
+          data-burger
+        >
+          <span></span><span></span>
+        </button>
+        <a href="#contact" class="talk">
+          <span class="talk__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>
+          </span>
+          Programează o discuție
+        </a>
+      </div>
+
+      <a href="/" class="brand" aria-label="Ale Holding — pagina principală">
+        <Logo id="nav-logo" size={42} tone="light" />
+        <span class="brand__text">
+          <span class="brand__name"><b>Ale</b>Holding</span>
+          <span class="brand__tag">Capital pentru idei bune</span>
+        </span>
+      </a>
+
+      <div class="main__right">
+        <a class="btn btn--light cta" href="#aplica">
+          <span class="cta__long">Aplică pentru finanțare</span>
+          <span class="cta__short">Aplică</span>
+          <span class="cta__icon" aria-hidden="true">
+            <Fragment set:html={arrow} />
+            <Fragment set:html={arrow} />
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 3. Rând de linkuri centrate (desktop) -->
+    <nav class="links container" aria-label="Navigare principală" data-links>
       <ul>
         {links.map((l) => (
           <li>
-            <a href={l.href} data-link>{l.label}</a>
+            <a href={l.href} data-link><span class="t">{l.label}</span></a>
           </li>
         ))}
       </ul>
-      <span class="nav__indicator" aria-hidden="true" data-indicator></span>
     </nav>
-
-    <div class="nav__actions">
-      <a class="btn btn--gold nav__cta" href="#aplica">
-        <span class="nav__cta-long">Aplică pentru finanțare</span>
-        <span class="nav__cta-short">Aplică</span>
-        <Fragment set:html={arrow} />
-      </a>
-      <button
-        class="burger"
-        type="button"
-        aria-expanded="false"
-        aria-controls="meniu-mobil"
-        aria-label="Deschide meniul"
-        data-burger
-      >
-        <span></span><span></span>
-      </button>
-    </div>
-  </div>
+  </header>
 
   <!-- Meniu mobil: ecran complet, deschis cu efect circular din buton -->
   <div class="sheet" id="meniu-mobil" data-sheet inert>
-    <svg class="sheet__arcs" viewBox="0 0 600 300" fill="none" aria-hidden="true">
-      {[70, 120, 170, 220, 270].map((r) => (
-        <path d={`M${300 - r} 300a${r} ${r} 0 0 1 ${r * 2} 0`} />
-      ))}
-    </svg>
-
     <nav class="sheet__inner container" aria-label="Navigare mobilă">
       <ul class="sheet__list">
         {links.map((l, i) => (
@@ -76,226 +107,407 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
       </ul>
 
       <div class="sheet__footer" style={`--i:${links.length}`}>
-        <p class="sheet__note">Ai o idee de afaceri? <span class="gold-text">Hai să vorbim.</span></p>
-        <a class="btn btn--gold sheet__cta" href="#aplica">
+        <p class="sheet__note">Ai o idee de afaceri? <strong>Hai să vorbim.</strong></p>
+        <a class="btn btn--primary sheet__cta" href="#aplica">
           Aplică pentru finanțare
           <Fragment set:html={arrow} />
         </a>
+        <a class="btn btn--outline sheet__cta" href="#contact">Programează o discuție</a>
       </div>
     </nav>
   </div>
-</header>
+</div>
 
 <style>
-  /* ---------- Bara ---------- */
   .nav {
     position: fixed;
     inset: 0 0 auto;
     z-index: 50;
   }
 
-  /* fundal de sticlă — apare la scroll */
-  .nav::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: var(--nav-h);
-    background: rgba(6, 10, 26, 0.86);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    opacity: 0;
-    transition: opacity 0.45s var(--ease), height 0.45s var(--ease);
-  }
-  /* linie aurie dedesubt */
-  .nav::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: var(--nav-h);
-    height: 1px;
-    background: var(--gold-line);
-    opacity: 0;
-    transform: scaleX(0.4);
-    transition: opacity 0.45s var(--ease), transform 0.8s var(--ease), top 0.45s var(--ease);
-  }
-  .nav.is-scrolled::before {
-    opacity: 1;
-    height: var(--nav-h-scrolled);
-  }
-  .nav.is-scrolled::after {
-    opacity: 0.55;
-    transform: none;
-    top: var(--nav-h-scrolled);
-  }
-
-  .nav__bar {
+  .head {
     position: relative;
     z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    height: var(--nav-h);
-    transition: height 0.45s var(--ease);
+    background: var(--navy-900);
+    color: var(--white);
+    transition: box-shadow 0.4s var(--ease);
   }
-  .nav.is-scrolled .nav__bar {
-    height: var(--nav-h-scrolled);
+  .nav.is-scrolled .head {
+    box-shadow: 0 10px 30px -12px rgba(15, 27, 61, 0.45);
   }
 
-  /* ---------- Brand ---------- */
+  .head :focus-visible {
+    outline-color: var(--blue-light);
+  }
+
+  /* ---------- 1. Bandă de mesaje ---------- */
+  .ticker {
+    height: var(--ticker-h);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: var(--navy-950);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.72);
+    white-space: nowrap;
+    transition: margin-top 0.4s var(--ease);
+  }
+  /* la scroll, banda se ascunde în sus */
+  .nav.is-scrolled .ticker {
+    margin-top: calc(-1 * var(--ticker-h));
+  }
+  .ticker__track {
+    display: flex;
+    width: max-content;
+    animation: ticker 60s linear infinite;
+  }
+  .ticker:hover .ticker__track {
+    animation-play-state: paused;
+  }
+  .ticker__group {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ticker__group li {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+    padding-right: 2.25rem;
+  }
+  /* separator „•” între mesaje */
+  .ticker__group li::after {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .ticker :global(b) {
+    margin-inline: 0.3em;
+    font-weight: 800;
+    color: var(--blue-light);
+  }
+  @keyframes ticker {
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---------- 2. Rând principal ---------- */
+  .main {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.75rem;
+    height: var(--bar-h);
+    transition: height 0.4s var(--ease);
+  }
+  .nav.is-scrolled .main {
+    height: var(--bar-h-scrolled);
+  }
+  .main__left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .main__right {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  /* ---------- „Programează o discuție” ----------
+     Contur luminos; la hover conturul devine un gradient care se rotește. */
+  .talk {
+    position: relative;
+    isolation: isolate;
+    display: none;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.38rem 1.15rem 0.38rem 0.38rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--white);
+    transition: background-color 0.3s, transform 0.3s var(--ease), box-shadow 0.3s;
+  }
+  .talk::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: rgba(143, 168, 255, 0.55);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .talk__icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(143, 168, 255, 0.18);
+    color: var(--blue-light);
+    transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ease);
+  }
+  .talk__icon svg {
+    width: 16px;
+    height: 16px;
+  }
+  .talk:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px -12px rgba(143, 168, 255, 0.6);
+  }
+  .talk:hover::before {
+    background: conic-gradient(from var(--ang), #8fa8ff, #ffffff, #2c4fd6, #8fa8ff);
+    animation: talk-spin 2.4s linear infinite;
+  }
+  .talk:hover .talk__icon {
+    background: var(--blue-light);
+    color: var(--navy-900);
+    transform: rotate(-10deg) scale(1.06);
+  }
+  @property --ang {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
+  @keyframes talk-spin {
+    to { --ang: 360deg; }
+  }
+
+  /* Brand centrat */
   .brand {
     display: flex;
     align-items: center;
-    gap: 0.7rem;
-    min-width: 0;
+    gap: 0.65rem;
     border-radius: 12px;
   }
   .brand :global(.logo) {
-    transition: transform 0.5s var(--ease), filter 0.5s var(--ease);
+    width: 34px;
+    height: 34px;
+    transition: transform 0.4s var(--ease);
   }
-  .brand:hover :global(.logo) {
-    transform: translateY(-1px);
-    filter: drop-shadow(0 0 10px rgba(228, 195, 109, 0.45));
-  }
-  .nav.is-scrolled .brand :global(.logo) {
-    transform: scale(0.9);
-  }
-
   .brand__text {
     display: flex;
     flex-direction: column;
     line-height: 1;
   }
   .brand__name {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: 1.45rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    background: var(--gold-grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: -0.035em;
+  }
+  .brand__name b {
+    font-weight: 800;
   }
   .brand__tag {
-    margin-top: 0.3rem;
-    font-size: 0.6rem;
-    font-weight: 600;
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
-    color: var(--faint);
-  }
-
-  /* ---------- Linkuri desktop ---------- */
-  .nav__links {
-    position: relative;
     display: none;
-    margin-inline: auto;
-  }
-  .nav__links ul {
-    display: flex;
-    gap: 0.15rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .nav__links a {
-    display: block;
-    padding: 0.65rem 1rem;
-    font-size: 0.92rem;
-    font-weight: 500;
-    color: var(--muted);
-    transition: color 0.3s;
-  }
-  .nav__links a:hover,
-  .nav__links a[aria-current='true'] {
-    color: var(--ivory);
+    margin-top: 0.4rem;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
   }
 
-  /* indicator auriu cu romb, care alunecă între linkuri */
-  .nav__indicator {
-    position: absolute;
-    left: 0;
-    bottom: 0.15rem;
-    width: var(--w, 0);
-    height: 1.5px;
-    border-radius: 2px;
-    background: var(--gold-line);
-    transform: translateX(var(--x, 0));
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.5s var(--ease), width 0.5s var(--ease), opacity 0.3s;
+  /* ---------- „Aplică pentru finanțare” ----------
+     Alb cu halou albastru; la hover se umple cu albastru de la stânga,
+     iar săgeata iese prin dreapta și intră una nouă prin stânga. */
+  .cta {
+    --pad-y: 0.32rem;
+    --pad-x: 0.95rem;
+    isolation: isolate;
+    overflow: hidden;
+    gap: 0.6rem;
+    padding-right: 0.32rem;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    box-shadow: 0 0 0 4px rgba(143, 168, 255, 0.2), 0 8px 22px -8px rgba(0, 0, 0, 0.55);
+    transition: color 0.35s var(--ease), box-shadow 0.35s var(--ease), transform 0.35s var(--ease);
   }
-  .nav__indicator::after {
+  /* umplerea albastră */
+  .cta::before {
     content: '';
     position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 5px;
-    height: 5px;
-    background: var(--gold-100);
-    box-shadow: 0 0 10px 2px rgba(228, 195, 109, 0.6);
-    transform: translate(-50%, -50%) rotate(45deg);
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease);
   }
-  .nav__indicator.is-visible {
-    opacity: 1;
+  /* reflex care trece periodic peste buton, ca să atragă privirea */
+  .cta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 35%, rgba(44, 79, 214, 0.22) 50%, transparent 65%);
+    transform: translateX(-100%);
+    animation: cta-shine 6s ease-in-out 2s infinite;
+  }
+  .cta:hover {
+    color: var(--white);
+    background: var(--white);
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 6px rgba(143, 168, 255, 0.3), 0 14px 30px -10px rgba(44, 79, 214, 0.85);
+  }
+  .cta:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .cta:hover::after {
+    opacity: 0;
   }
 
-  /* ---------- Acțiuni ---------- */
-  .nav__actions {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-left: auto;
+  .cta__icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--navy-900);
+    color: var(--white);
+    transition: background-color 0.35s, color 0.35s;
   }
-  .nav__cta {
-    --pad-y: 0.7rem;
-    --pad-x: 1.1rem;
-    font-size: 0.88rem;
+  .cta__icon :global(svg) {
+    grid-area: 1 / 1;
+    width: 15px;
+    height: 15px;
+    transition: transform 0.45s var(--ease);
   }
-  .nav__cta-long {
+  .cta__icon :global(svg:last-child) {
+    transform: translateX(-200%);
+  }
+  .cta:hover .cta__icon {
+    background: var(--white);
+    color: var(--blue);
+  }
+  .cta:hover .cta__icon :global(svg:first-child) {
+    transform: translateX(200%);
+  }
+  .cta:hover .cta__icon :global(svg:last-child) {
+    transform: none;
+  }
+
+  @keyframes cta-shine {
+    0%, 70% { transform: translateX(-100%); }
+    90%, 100% { transform: translateX(100%); }
+  }
+  .cta__long {
     display: none;
   }
 
-  /* Burger: 2 linii care devin X */
+  /* Burger */
   .burger {
     position: relative;
-    width: 46px;
-    height: 46px;
+    width: 42px;
+    height: 42px;
     flex: none;
-    border: 1px solid var(--glass-border);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--ivory);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: border-color 0.3s, background-color 0.3s;
+    transition: border-color 0.25s;
   }
   .burger:hover {
-    border-color: rgba(228, 195, 109, 0.5);
+    border-color: rgba(255, 255, 255, 0.4);
   }
   .burger span {
     position: absolute;
-    left: 13px;
-    right: 13px;
-    height: 1.6px;
+    left: 12px;
+    right: 12px;
+    height: 2px;
     border-radius: 2px;
-    background: var(--gold-300);
-    transition: transform 0.5s var(--ease), width 0.5s var(--ease);
+    background: var(--white);
+    transition: transform 0.45s var(--ease), right 0.45s var(--ease);
   }
   .burger span:first-child {
     transform: translateY(-4px);
   }
   .burger span:last-child {
     transform: translateY(4px);
-    right: 18px;
+    right: 17px;
   }
   .nav.is-open .burger span:first-child {
     transform: rotate(45deg);
   }
   .nav.is-open .burger span:last-child {
-    right: 13px;
+    right: 12px;
     transform: rotate(-45deg);
+  }
+
+  /* ---------- 3. Rând de linkuri (desktop) ---------- */
+  .links {
+    position: relative;
+    display: none;
+  }
+  .links ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    height: var(--links-h);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .links a {
+    position: relative;
+    display: block;
+    padding: 0.55rem 1.35rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.68);
+    transition: color 0.25s;
+  }
+  .links a:hover,
+  .links a:focus-visible,
+  .links a[aria-current='true'] {
+    color: var(--white);
+  }
+
+  /* punct alb sub text, la jumătatea distanței dintre text și marginea de jos */
+  .t {
+    position: relative;
+    display: inline-block;
+  }
+  .t::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -0.5rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--white);
+    transform: translateX(-50%) scale(0);
+    transition: transform 0.4s var(--ease), opacity 0.4s;
+    pointer-events: none;
+  }
+  /* pagina curentă: punct mai mic și estompat */
+  .links a[aria-current='true'] .t::after {
+    transform: translateX(-50%) scale(0.75);
+    opacity: 0.6;
+  }
+  /* hover: punct plin */
+  .links a:hover .t::after,
+  .links a:focus-visible .t::after {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
   }
 
   /* ---------- Meniu mobil ---------- */
@@ -305,46 +517,29 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     z-index: 1;
     display: flex;
     flex-direction: column;
-    padding-top: var(--nav-h);
+    padding-top: var(--bar-h-scrolled);
     overflow-y: auto;
     overscroll-behavior: contain;
-    background:
-      radial-gradient(120% 60% at 50% 100%, rgba(28, 42, 116, 0.55), transparent 70%),
-      radial-gradient(60% 40% at 100% 0%, rgba(201, 159, 74, 0.1), transparent 70%),
-      var(--navy-950);
-    clip-path: circle(0 at calc(100% - 2.6rem) 2.4rem);
+    background: var(--white);
+    color: var(--ink);
+    clip-path: circle(0 at 2.6rem 2rem);
     visibility: hidden;
-    transition: clip-path 0.7s var(--ease), visibility 0s linear 0.7s;
+    transition: clip-path 0.6s var(--ease), visibility 0s linear 0.6s;
   }
   .nav.is-open .sheet {
-    clip-path: circle(150% at calc(100% - 2.6rem) 2.4rem);
+    clip-path: circle(150% at 2.6rem 2rem);
     visibility: visible;
-    transition: clip-path 0.7s var(--ease), visibility 0s;
-  }
-
-  .sheet__arcs {
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    width: 160%;
-    max-width: 900px;
-    transform: translateX(-50%);
-    stroke: var(--gold-500);
-    stroke-width: 0.8;
-    opacity: 0.22;
-    pointer-events: none;
+    transition: clip-path 0.6s var(--ease), visibility 0s;
   }
 
   .sheet__inner {
-    position: relative;
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 2rem;
-    padding-block: 1.5rem 2rem;
+    padding-block: 1rem 2rem;
   }
-
   .sheet__list {
     margin: 0;
     padding: 0;
@@ -353,58 +548,58 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   .sheet__list li,
   .sheet__footer {
     opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 0.4s, transform 0.4s var(--ease);
+    transform: translateY(12px);
+    transition: opacity 0.3s, transform 0.3s var(--ease);
   }
   .nav.is-open .sheet__list li,
   .nav.is-open .sheet__footer {
     opacity: 1;
     transform: none;
-    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
-    transition-delay: calc(0.18s + var(--i) * 0.06s);
+    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+    transition-delay: calc(0.15s + var(--i) * 0.05s);
   }
-
   .sheet__link {
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding: 1.1rem 0.25rem;
-    border-bottom: 1px solid rgba(228, 195, 109, 0.14);
+    padding: 1rem 0.25rem;
+    border-bottom: 1px solid var(--line);
   }
   .sheet__num {
     align-self: flex-start;
-    padding-top: 0.45rem;
+    padding-top: 0.3rem;
     font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--gold-500);
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
   }
   .sheet__label {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 0.15rem;
   }
   .sheet__title {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: 1.85rem;
-    line-height: 1.1;
+    font-weight: 750;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--navy-900);
   }
   .sheet__desc {
     font-size: 0.85rem;
-    color: var(--faint);
+    color: var(--ink-faint);
   }
   .sheet__arrow {
     display: grid;
     place-items: center;
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     flex: none;
-    border-radius: 50%;
-    border: 1px solid var(--glass-border);
-    color: var(--gold-300);
-    transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ease);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--navy-900);
+    transition: background-color 0.25s, color 0.25s, transform 0.35s var(--ease);
   }
   .sheet__arrow :global(svg) {
     width: 16px;
@@ -412,27 +607,25 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   }
   .sheet__link:active .sheet__arrow,
   .sheet__link:hover .sheet__arrow {
-    background: var(--gold-300);
-    color: var(--navy-950);
+    background: var(--navy-900);
+    color: var(--white);
     transform: translateX(3px);
   }
-  .sheet__link[aria-current='true'] .sheet__title {
-    background: var(--gold-grad);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .sheet__link[aria-current='true'] .sheet__num {
+    color: var(--blue);
   }
-
   .sheet__footer {
     display: flex;
     flex-direction: column;
     gap: 1rem;
   }
   .sheet__note {
-    font-family: var(--font-serif);
-    font-size: 1.35rem;
+    font-size: 1.05rem;
     text-align: center;
-    color: var(--muted);
+    color: var(--ink-muted);
+  }
+  .sheet__note strong {
+    color: var(--navy-900);
   }
   .sheet__cta {
     --pad-y: 1.1rem;
@@ -441,34 +634,51 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   }
 
   /* ---------- Breakpoint-uri ---------- */
-  @media (max-width: 380px) {
-    .brand__tag {
-      display: none;
-    }
-    .brand__name {
-      font-size: 1.25rem;
-    }
-  }
-
   @media (min-width: 640px) {
-    .nav__cta-long {
+    .cta__long {
       display: inline;
     }
-    .nav__cta-short {
+    .cta__short {
       display: none;
     }
   }
 
   @media (min-width: 1024px) {
-    .nav__links {
-      display: block;
-    }
-    .nav__actions {
-      margin-left: 0;
-    }
     .burger,
     .sheet {
       display: none;
+    }
+    .talk {
+      display: inline-flex;
+    }
+    .brand {
+      gap: 0.8rem;
+    }
+    .brand :global(.logo) {
+      width: 42px;
+      height: 42px;
+    }
+    .nav.is-scrolled .brand :global(.logo) {
+      transform: scale(0.85);
+    }
+    .brand__name {
+      font-size: 1.7rem;
+    }
+    .brand__tag {
+      display: block;
+    }
+    .cta {
+      --pad-y: 0.4rem;
+      --pad-x: 1.3rem;
+      padding-right: 0.4rem;
+      font-size: 0.9rem;
+    }
+    .cta__icon {
+      width: 34px;
+      height: 34px;
+    }
+    .links {
+      display: block;
     }
   }
 </style>
@@ -477,9 +687,6 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   const nav = document.querySelector<HTMLElement>('[data-nav]')!;
   const burger = nav.querySelector<HTMLButtonElement>('[data-burger]')!;
   const sheet = nav.querySelector<HTMLElement>('[data-sheet]')!;
-  const linkBar = nav.querySelector<HTMLElement>('[data-links]')!;
-  const indicator = nav.querySelector<HTMLElement>('[data-indicator]')!;
-  const deskLinks = [...linkBar.querySelectorAll<HTMLAnchorElement>('a[data-link]')];
   const allLinks = [...nav.querySelectorAll<HTMLAnchorElement>('a[data-link]')];
 
   /* --- Stare la scroll --- */
@@ -512,35 +719,6 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
     if (e.matches) setOpen(false);
   });
 
-  /* --- Indicator auriu desktop --- */
-  let active: HTMLAnchorElement | null = null;
-  let hovering = false;
-
-  const moveTo = (el: HTMLAnchorElement | null) => {
-    if (!el) {
-      indicator.classList.remove('is-visible');
-      return;
-    }
-    const pad = 16;
-    indicator.style.setProperty('--x', `${el.offsetLeft + pad}px`);
-    indicator.style.setProperty('--w', `${el.offsetWidth - pad * 2}px`);
-    indicator.classList.add('is-visible');
-  };
-
-  deskLinks.forEach((a) => {
-    a.addEventListener('mouseenter', () => {
-      hovering = true;
-      moveTo(a);
-    });
-    a.addEventListener('focus', () => moveTo(a));
-  });
-  linkBar.addEventListener('mouseleave', () => {
-    hovering = false;
-    moveTo(active);
-  });
-  window.addEventListener('resize', () => moveTo(active));
-  document.fonts?.ready.then(() => moveTo(active));
-
   /* --- Secțiunea curentă (scroll-spy) --- */
   const sections = [...document.querySelectorAll<HTMLElement>('main section[id]')];
   if (sections.length && 'IntersectionObserver' in window) {
@@ -550,8 +728,6 @@ const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
           if (!entry.isIntersecting) continue;
           const hash = `#${entry.target.id}`;
           allLinks.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === hash)));
-          active = deskLinks.find((a) => a.getAttribute('href') === hash) ?? null;
-          if (!hovering) moveTo(active);
         }
       },
       { rootMargin: '-45% 0px -50% 0px' }

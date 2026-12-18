@@ -1,0 +1,905 @@
+---
+/* Pagină internă de lucru: fonturi + stiluri de text în navbar, normal vs. hover. Nu se indexează. */
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/sora';
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/outfit';
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+
+const links = ['Cum funcționează', 'Ce finanțăm', 'Incubator', 'Despre noi', 'Contact'];
+
+const variants = [
+  {
+    key: 'v1',
+    name: '1 · Manrope (actual)',
+    fonts: 'Manrope peste tot',
+    text: 'Linkuri cu MAJUSCULE rărite.',
+    hover: 'Textul devine alb, apare o linie albastră care crește de la stânga.',
+  },
+  {
+    key: 'v2',
+    name: '2 · Inter',
+    fonts: 'Inter peste tot',
+    text: 'Linkuri scrise normal, ușor de citit, foarte curat.',
+    hover: 'Apare o „pastilă” luminoasă în spatele linkului.',
+  },
+  {
+    key: 'v3',
+    name: '3 · Plus Jakarta Sans',
+    fonts: 'Plus Jakarta Sans peste tot',
+    text: 'MAJUSCULE mici, compacte, aspect de firmă tech.',
+    hover: 'Textul devine albastru deschis și apare un punct dedesubt.',
+  },
+  {
+    key: 'v3e',
+    base: 'p3',
+    name: '3E · Punct alb simplu',
+    fonts: 'Plus Jakarta Sans',
+    text: 'Ca la 3+: majuscule lizibile, separatoare fine, pagina curentă marcată cu un punct alb.',
+    hover: 'Textul devine alb și sub el apare un punct alb, clar, care crește din nimic. Fără linii, fără strălucire.',
+  },
+  {
+    key: 'v3a',
+    base: 'p3',
+    name: '3A · Punctul devine linie',
+    fonts: 'Plus Jakarta Sans',
+    text: 'Ca la 3+: majuscule lizibile, separatoare fine, pagina curentă marcată cu un punct.',
+    hover: 'Punctul de sub link se întinde lin până devine o linie pe toată lățimea textului.',
+  },
+  {
+    key: 'v3b',
+    base: 'p3',
+    name: '3B · Punctul trage linia',
+    fonts: 'Plus Jakarta Sans',
+    text: 'Ca la 3+.',
+    hover: 'Punctul pornește din stânga și alunecă spre dreapta, desenând linia în urma lui.',
+  },
+  {
+    key: 'v3c',
+    base: 'p3',
+    name: '3C · Punctul se desparte',
+    fonts: 'Plus Jakarta Sans',
+    text: 'Ca la 3+.',
+    hover: 'Punctul din centru se desparte în două, care pleacă spre margini, iar între ele apare o linie.',
+  },
+  {
+    key: 'v3d',
+    base: 'p3',
+    name: '3D · Linii de o parte și de alta',
+    fonts: 'Plus Jakarta Sans',
+    text: 'Ca la 3+.',
+    hover: 'Punctul rămâne în centru, iar din el cresc două linii fine spre stânga și spre dreapta, cu un mic spațiu liber.',
+  },
+  {
+    key: 'v4',
+    name: '4 · Sora',
+    fonts: 'Sora peste tot',
+    text: 'Font geometric, modern, cu personalitate.',
+    hover: 'O linie subțire crește din centru spre margini.',
+  },
+  {
+    key: 'v5',
+    name: '5 · Fraunces + DM Sans',
+    fonts: 'Fraunces (serif) pentru numele firmei · DM Sans pentru restul',
+    text: 'Numele firmei cu serif clasic, restul modern. Aspect de bancă privată.',
+    hover: 'Textul „se rulează” în sus și e înlocuit de o copie albă.',
+  },
+  {
+    key: 'v6',
+    name: '6 · Outfit',
+    fonts: 'Outfit peste tot',
+    text: 'MAJUSCULE rotunjite, prietenoase dar serioase.',
+    hover: 'Apare o săgeată mică în fața linkului, iar textul se mută ușor la dreapta.',
+  },
+];
+
+const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+const calendar = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>`;
+---
+
+<Base title="Machete text navbar — Ale Holding" description="Fonturi și stiluri de text pentru navbar." noindex>
+  <main class="page">
+    <header class="intro container">
+      <h1>Machete: font și text în navbar</h1>
+      <p>
+        Fiecare variantă apare de două ori: <strong>Normal</strong> (poți trece și cu mouse-ul) și
+        <strong>Hover</strong> (efectul e „înghețat” pe al doilea link și pe ambele butoane, ca să-l vezi fără mouse).
+      </p>
+      <nav class="jump" aria-label="Sari la variantă">
+        {variants.map((v) => <a href={`#${v.key}`}>{v.name.split(' ')[0]}</a>)}
+      </nav>
+    </header>
+
+    {variants.map((v) => (
+      <section class="variant container" id={v.key}>
+        <div class="variant__head">
+          <h2>{v.name}</h2>
+          <dl>
+            <div><dt>Font</dt><dd>{v.fonts}</dd></div>
+            <div><dt>Text</dt><dd>{v.text}</dd></div>
+            <div><dt>Hover</dt><dd>{v.hover}</dd></div>
+          </dl>
+        </div>
+
+        {['normal', 'hover'].map((state) => (
+          <div class="state">
+            <span class="state__label">{state === 'normal' ? 'Normal' : 'Hover (simulat)'}</span>
+            <div class="scroll">
+              <div class={`mock ${v.key} ${v.base ?? ''}`}>
+                <div class="ticker">
+                  Ai o idee de afaceri? <b>Aplică pentru finanțare</b>
+                  <i></i> <b>Capital</b> · Mentorat · Parteneriat pe termen lung
+                  <i></i> Fond de investiții privat & <b>incubator de afaceri</b>
+                </div>
+
+                <div class="main">
+                  <a href="#" class:list={['talk', { 'is-h': state === 'hover' }]}>
+                    <span class="talk__icon" set:html={calendar} />
+                    Programează o discuție
+                  </a>
+
+                  <a href="#" class="brand">
+                    <Logo id={`${v.key}-${state}`} size={40} tone="light" animate={false} />
+                    <span class="brand__text">
+                      <span class="brand__name"><b>Ale</b>Holding</span>
+                      <span class="brand__tag">Capital pentru idei bune</span>
+                    </span>
+                  </a>
+
+                  <a href="#" class:list={['cta', { 'is-h': state === 'hover' }]}>
+                    Aplică pentru finanțare
+                    <span class="cta__icon"><Fragment set:html={arrow} /><Fragment set:html={arrow} /></span>
+                  </a>
+                </div>
+
+                <nav class="links">
+                  {links.map((l, i) => (
+                    <a href="#" class:list={['lk', { 'is-h': state === 'hover' && i === 1, 'is-a': i === 0 }]}>
+                      <span class="t"><span class="t__in" data-t={l}>{l}</span></span>
+                    </a>
+                  ))}
+                </nav>
+
+                <div class="hero">
+                  <p class="hero__title">Ai o idee bună de afaceri?<span>Noi aducem capitalul.</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </section>
+    ))}
+  </main>
+</Base>
+
+<style>
+  .page {
+    padding-block: 3rem 6rem;
+    background: var(--surface);
+  }
+
+  /* ---------- Intro ---------- */
+  .intro h1 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+  }
+  .intro p {
+    margin-top: 0.5rem;
+    max-width: 52rem;
+    color: var(--ink-muted);
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .jump a {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-weight: 800;
+  }
+  .jump a:hover {
+    border-color: var(--navy-900);
+  }
+
+  .variant {
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .variant__head h2 {
+    font-size: 1.5rem;
+  }
+  .variant__head dl {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0.75rem 0 0;
+  }
+  .variant__head dl div {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .variant__head dt {
+    flex: none;
+    width: 4.5rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-top: 0.15rem;
+  }
+  .variant__head dd {
+    margin: 0;
+    color: var(--ink-muted);
+  }
+
+  .state {
+    margin-top: 1.25rem;
+  }
+  .state__label {
+    display: inline-block;
+    margin-bottom: 0.45rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .scroll {
+    overflow-x: auto;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ================= Bara (comună) ================= */
+  .mock {
+    --f: var(--font-sans);
+    min-width: 1080px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--navy-900);
+    color: var(--white);
+    font-family: var(--f);
+  }
+
+  .ticker {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    height: 36px;
+    padding: 0 1.5rem;
+    overflow: hidden;
+    white-space: nowrap;
+    background: var(--navy-950);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .ticker b {
+    margin-inline: 0.3em;
+    font-weight: 800;
+    color: var(--blue-light);
+  }
+  .ticker i {
+    width: 4px;
+    height: 4px;
+    margin-inline: 2rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+  }
+
+  .main {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 84px;
+    padding: 0 2rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .brand__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+  .brand__name {
+    font-size: 1.75rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .brand__name b {
+    font-weight: 800;
+  }
+  .brand__tag {
+    margin-top: 0.4rem;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* Programează o discuție */
+  .talk {
+    position: relative;
+    isolation: isolate;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.38rem 1.15rem 0.38rem 0.38rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    font-size: 0.86rem;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.3s var(--ease), box-shadow 0.3s;
+  }
+  .talk::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: rgba(143, 168, 255, 0.55);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .talk__icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(143, 168, 255, 0.18);
+    color: var(--blue-light);
+    transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ease);
+  }
+  .talk__icon :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+  .talk:hover,
+  .talk.is-h {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px -12px rgba(143, 168, 255, 0.6);
+  }
+  .talk:hover::before,
+  .talk.is-h::before {
+    background: conic-gradient(from var(--ang2), #8fa8ff, #ffffff, #2c4fd6, #8fa8ff);
+    animation: spin 2.4s linear infinite;
+  }
+  .talk:hover .talk__icon,
+  .talk.is-h .talk__icon {
+    background: var(--blue-light);
+    color: var(--navy-900);
+    transform: rotate(-10deg) scale(1.06);
+  }
+  @property --ang2 {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
+  @keyframes spin {
+    to { --ang2: 360deg; }
+  }
+
+  /* Aplică */
+  .cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 0.4rem 0.4rem 1.3rem;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--navy-900);
+    font-size: 0.9rem;
+    font-weight: 700;
+    box-shadow: 0 0 0 4px rgba(143, 168, 255, 0.2), 0 8px 22px -8px rgba(0, 0, 0, 0.55);
+    transition: color 0.35s var(--ease), box-shadow 0.35s var(--ease), transform 0.35s var(--ease);
+  }
+  .cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease);
+  }
+  .cta:hover,
+  .cta.is-h {
+    color: var(--white);
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 6px rgba(143, 168, 255, 0.3), 0 14px 30px -10px rgba(44, 79, 214, 0.85);
+  }
+  .cta:hover::before,
+  .cta.is-h::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .cta__icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--navy-900);
+    color: var(--white);
+    transition: background-color 0.35s, color 0.35s;
+  }
+  .cta__icon :global(svg) {
+    grid-area: 1 / 1;
+    width: 15px;
+    height: 15px;
+    transition: transform 0.45s var(--ease);
+  }
+  .cta__icon :global(svg:last-child) {
+    transform: translateX(-200%);
+  }
+  .cta:hover .cta__icon,
+  .cta.is-h .cta__icon {
+    background: var(--white);
+    color: var(--blue);
+  }
+  .cta:hover .cta__icon :global(svg:first-child),
+  .cta.is-h .cta__icon :global(svg:first-child) {
+    transform: translateX(200%);
+  }
+  .cta:hover .cta__icon :global(svg:last-child),
+  .cta.is-h .cta__icon :global(svg:last-child) {
+    transform: none;
+  }
+
+  /* Rândul de linkuri */
+  .links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    height: 50px;
+    margin: 0 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .lk {
+    position: relative;
+    display: block;
+    padding: 0.5rem 1.1rem;
+    color: rgba(255, 255, 255, 0.72);
+    transition: color 0.3s, background-color 0.3s;
+  }
+  .t {
+    position: relative;
+    display: inline-block;
+  }
+
+  /* fragment de pagină sub bară */
+  .hero {
+    padding: 2rem 2rem 2.25rem;
+    background: var(--white);
+  }
+  .hero__title {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--navy-900);
+  }
+  .hero__title span {
+    display: block;
+    color: var(--blue);
+  }
+
+  /* ================= 1 · Manrope ================= */
+  .v1 {
+    --f: 'Manrope Variable', sans-serif;
+  }
+  .v1 .lk {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .v1 .t::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.55rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--blue-light);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease);
+  }
+  .v1 .lk:hover,
+  .v1 .lk.is-h {
+    color: var(--white);
+  }
+  .v1 .lk:hover .t::after,
+  .v1 .lk.is-h .t::after {
+    transform: scaleX(1);
+  }
+
+  /* ================= 2 · Inter ================= */
+  .v2 {
+    --f: 'Inter Variable', sans-serif;
+  }
+  .v2 .brand__name {
+    letter-spacing: -0.03em;
+  }
+  .v2 .lk {
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.93rem;
+    font-weight: 500;
+  }
+  .v2 .lk:hover,
+  .v2 .lk.is-h {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* ================= 3 · Plus Jakarta Sans ================= */
+  .v3 {
+    --f: 'Plus Jakarta Sans Variable', sans-serif;
+  }
+  .v3 .lk {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .v3 .t::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -0.6rem;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--blue-light);
+    transform: translateX(-50%) scale(0);
+    transition: transform 0.35s var(--ease);
+  }
+  .v3 .lk:hover,
+  .v3 .lk.is-h {
+    color: var(--blue-light);
+  }
+  .v3 .lk:hover .t::after,
+  .v3 .lk.is-h .t::after {
+    transform: translateX(-50%) scale(1);
+  }
+
+  /* ================= 3A–3D · bază comună (Plus Jakarta Sans) ================= */
+  .p3 {
+    --f: 'Plus Jakarta Sans Variable', sans-serif;
+    --dot: var(--white);
+    --line: rgba(255, 255, 255, 0.85);
+  }
+  .p3 .brand__name {
+    font-size: 1.7rem;
+    font-weight: 300;
+    letter-spacing: -0.035em;
+  }
+  .p3 .brand__name b {
+    font-weight: 800;
+  }
+  .p3 .brand__tag {
+    letter-spacing: 0.38em;
+  }
+  .p3 .hero__title {
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+  .p3 .links {
+    gap: 0;
+  }
+  .p3 .lk {
+    padding: 0.55rem 1.35rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.68);
+  }
+  /* separator fin între linkuri */
+  .p3 .lk + .lk::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 1px;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateY(-50%);
+  }
+  .p3 .lk.is-a,
+  .p3 .lk:hover,
+  .p3 .lk.is-h {
+    color: var(--white);
+  }
+  /* elementele de sub text: ::before = linia, ::after = punctul */
+  .p3 .t::before,
+  .p3 .t::after {
+    content: '';
+    position: absolute;
+    bottom: -0.5rem; /* centrul punctului la jumătatea distanței dintre text și marginea de jos */
+    pointer-events: none;
+  }
+  .p3 .t::after {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--dot);
+  }
+
+  /* ---------- 3E · punct alb simplu ---------- */
+  .v3e .t::after {
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    transform: translateX(-50%) scale(0);
+    transition: transform 0.4s var(--ease);
+  }
+  .v3e .lk.is-a .t::after {
+    transform: translateX(-50%) scale(0.75);
+    opacity: 0.6;
+  }
+  .v3e .lk:hover .t::after,
+  .v3e .lk.is-h .t::after {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+
+  /* ---------- 3A · punctul devine linie ---------- */
+  .v3a .t::after {
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    transition: width 0.45s var(--ease), height 0.45s var(--ease), border-radius 0.45s var(--ease), transform 0.35s var(--ease);
+  }
+  .v3a .lk.is-a .t::after {
+    transform: translateX(-50%) scale(1);
+  }
+  .v3a .lk:hover .t::after,
+  .v3a .lk.is-h .t::after {
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    transform: translateX(-50%) translateY(-1.5px) scale(1);
+  }
+
+  /* ---------- 3B · punctul trage linia ---------- */
+  .v3b .t::before {
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    margin-bottom: 1.75px;
+    border-radius: 2px;
+    background: var(--line);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.55s var(--ease);
+  }
+  .v3b .t::after {
+    left: 0;
+    transform: scale(0);
+    transition: left 0.55s var(--ease), transform 0.3s var(--ease);
+  }
+  .v3b .lk.is-a .t::after {
+    transform: scale(1);
+  }
+  .v3b .lk:hover .t::before,
+  .v3b .lk.is-h .t::before {
+    transform: scaleX(1);
+  }
+  .v3b .lk:hover .t::after,
+  .v3b .lk.is-h .t::after {
+    left: calc(100% - 5px);
+    transform: scale(1);
+  }
+
+  /* ---------- 3C · punctul se desparte ---------- */
+  /* ::after = două puncte (fundal) pe un element care se lărgește din centru */
+  .v3c .t::after {
+    left: 50%;
+    width: 5px;
+    border-radius: 0;
+    background:
+      radial-gradient(circle, var(--dot) 2.5px, transparent 3px) left center / 5px 5px no-repeat,
+      radial-gradient(circle, var(--dot) 2.5px, transparent 3px) right center / 5px 5px no-repeat;
+    transform: translateX(-50%) scale(0);
+    transition: width 0.5s var(--ease), transform 0.3s var(--ease);
+  }
+  .v3c .t::before {
+    left: 6px;
+    right: 6px;
+    height: 1.5px;
+    margin-bottom: 1.75px;
+    background: var(--line);
+    transform: scaleX(0);
+    transition: transform 0.5s var(--ease);
+  }
+  .v3c .lk.is-a .t::after {
+    transform: translateX(-50%) scale(1);
+  }
+  .v3c .lk:hover .t::after,
+  .v3c .lk.is-h .t::after {
+    width: 100%;
+    transform: translateX(-50%) scale(1);
+  }
+  .v3c .lk:hover .t::before,
+  .v3c .lk.is-h .t::before {
+    transform: scaleX(1);
+  }
+
+  /* ---------- 3D · linii de o parte și de alta ---------- */
+  .v3d .t::after {
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    transition: transform 0.35s var(--ease);
+  }
+  .v3d .t::before {
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    margin-bottom: 1.75px;
+    background: linear-gradient(
+      90deg,
+      var(--line) 0 calc(50% - 8px),
+      transparent calc(50% - 8px) calc(50% + 8px),
+      var(--line) calc(50% + 8px) 100%
+    );
+    clip-path: inset(0 50% 0 50%);
+    transition: clip-path 0.5s var(--ease);
+  }
+  .v3d .lk.is-a .t::after,
+  .v3d .lk:hover .t::after,
+  .v3d .lk.is-h .t::after {
+    transform: translateX(-50%) scale(1);
+  }
+  .v3d .lk:hover .t::before,
+  .v3d .lk.is-h .t::before {
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* ================= 4 · Sora ================= */
+  .v4 {
+    --f: 'Sora Variable', sans-serif;
+  }
+  .v4 .brand__name {
+    font-size: 1.6rem;
+    letter-spacing: -0.03em;
+  }
+  .v4 .lk {
+    font-size: 0.86rem;
+    font-weight: 500;
+  }
+  .v4 .t::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.45rem;
+    height: 1.5px;
+    background: var(--white);
+    transform: scaleX(0);
+    transition: transform 0.4s var(--ease);
+  }
+  .v4 .lk:hover,
+  .v4 .lk.is-h {
+    color: var(--white);
+  }
+  .v4 .lk:hover .t::after,
+  .v4 .lk.is-h .t::after {
+    transform: scaleX(1);
+  }
+
+  /* ================= 5 · Fraunces + DM Sans ================= */
+  .v5 {
+    --f: 'DM Sans Variable', sans-serif;
+  }
+  .v5 .brand__name {
+    font-family: 'Fraunces Variable', Georgia, serif;
+    font-size: 1.9rem;
+    font-weight: 400;
+  }
+  .v5 .brand__name b {
+    font-weight: 700;
+  }
+  .v5 .hero__title {
+    font-family: 'Fraunces Variable', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .v5 .lk {
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+  /* „rulare”: textul urcă și e înlocuit de o copie albă */
+  .v5 .t {
+    overflow: hidden;
+    height: 1.4em;
+    line-height: 1.4;
+    vertical-align: top;
+  }
+  .v5 .t__in {
+    display: block;
+    position: relative;
+    transition: transform 0.45s var(--ease);
+  }
+  .v5 .t__in::after {
+    content: attr(data-t);
+    position: absolute;
+    left: 0;
+    top: 100%;
+    color: var(--white);
+  }
+  .v5 .lk:hover .t__in,
+  .v5 .lk.is-h .t__in {
+    transform: translateY(-100%);
+  }
+
+  /* ================= 6 · Outfit ================= */
+  .v6 {
+    --f: 'Outfit Variable', sans-serif;
+  }
+  .v6 .brand__name {
+    font-size: 1.85rem;
+  }
+  .v6 .lk {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .v6 .t {
+    transition: transform 0.35s var(--ease);
+  }
+  .v6 .t::before {
+    content: '→';
+    position: absolute;
+    left: -1.1rem;
+    color: var(--blue-light);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.3s, transform 0.35s var(--ease);
+  }
+  .v6 .lk:hover,
+  .v6 .lk.is-h {
+    color: var(--white);
+  }
+  .v6 .lk:hover .t,
+  .v6 .lk.is-h .t {
+    transform: translateX(0.5rem);
+  }
+  .v6 .lk:hover .t::before,
+  .v6 .lk.is-h .t::before {
+    opacity: 1;
+    transform: none;
+  }
+</style>

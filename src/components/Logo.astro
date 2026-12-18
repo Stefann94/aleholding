@@ -3,15 +3,19 @@
  * Logo Ale Holding — monogramă „AH” sub o arcadă regală, cu coroană.
  * A și H împart aceeași bară orizontală (ligatură).
  * `id` trebuie să fie unic pe pagină (gradientul SVG îl folosește).
+ * `tone`: 'dark' pe fundal deschis, 'light' pe fundal închis (navbar).
  */
 interface Props {
   id?: string;
   size?: number;
   animate?: boolean;
+  tone?: 'dark' | 'light';
   class?: string;
 }
-const { id = 'logo', size = 44, animate = true, class: cls } = Astro.props;
-const g = `${id}-gold`;
+const { id = 'logo', size = 44, animate = true, tone = 'dark', class: cls } = Astro.props;
+const stops =
+  tone === 'light' ? ['#FFFFFF', '#DCE4FF', '#8FA8FF'] : ['#2C4FD6', '#1A2D66', '#0F1B3D'];
+const g = `${id}-fill`;
 ---
 
 <svg
@@ -25,9 +29,9 @@ const g = `${id}-gold`;
 >
   <defs>
     <linearGradient id={g} x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#F7E7B4"></stop>
-      <stop offset=".45" stop-color="#D9B15C"></stop>
-      <stop offset="1" stop-color="#9A7430"></stop>
+      <stop offset="0" stop-color={stops[0]}></stop>
+      <stop offset=".55" stop-color={stops[1]}></stop>
+      <stop offset="1" stop-color={stops[2]}></stop>
     </linearGradient>
   </defs>
   <g stroke={`url(#${g})`} stroke-linecap="round" stroke-linejoin="round">
